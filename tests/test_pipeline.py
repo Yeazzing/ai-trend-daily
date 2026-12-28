@@ -252,6 +252,26 @@ class RenderTest(unittest.TestCase):
         self.assertIn('href="https://www.google.com/search?q=C%2B%2B%20%26%20CUDA"', page)
         self.assertNotIn("이 사이트는", page)
 
+    def test_share_preview_and_review_notice(self):
+        r = self.report()
+        r["headline"] = '오늘은 "MinerU"가 주목받았습니다.'
+        page = render.render_report(r, ["2026-12-28"])
+        self.assertIn('<meta property="og:description" content="오늘은 &quot;MinerU&quot;가 주목받았습니다.">', page)
+        self.assertIn('<meta property="og:image" content="https://yeazzing.github.io/ai-trend-daily/og.png">', page)
+        self.assertIn('<meta property="og:url" content="https://yeazzing.github.io/ai-trend-daily/2026-12-28.html">', page)
+        self.assertIn('<link rel="icon"', page)
+        self.assertIn("사람이 검토하지 않았습니다", page)
+
+    def test_static_files_are_copied_into_the_site(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            static = os.path.join(tmp, "static")
+            os.makedirs(static)
+            with open(os.path.join(static, "og.png"), "wb") as f:
+                f.write(b"png")
+            written = render.build_site(os.path.join(tmp, "none"), os.path.join(tmp, "site"), static)
+            self.assertIn("og.png", written)
+            self.assertTrue(os.path.exists(os.path.join(tmp, "site", "og.png")))
+
     def test_failed_source_links_to_its_page(self):
         r = self.report()
         r["failed_sources"] = [{"name": "Google DeepMind", "url": "https://deepmind.google/blog/"}]

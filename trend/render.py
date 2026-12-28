@@ -2,11 +2,18 @@
 import glob
 import json
 import os
+import shutil
 import urllib.parse
 from datetime import date
 from html import escape
 
 SITE_TITLE = "AI 트렌드 데일리"
+SITE_URL = "https://yeazzing.github.io/ai-trend-daily/"
+SITE_DESCRIPTION = "평일 아침, 오늘 뜨는 GitHub 리포와 AI 기술을 한 페이지로 정리합니다."
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+           "%3Crect width='32' height='32' rx='9' fill='%232457f5'/%3E"
+           "%3Cpath d='M7 21l5.5-6 4 3.5L25 10' fill='none' stroke='%23fff' stroke-width='2.8' "
+           "stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='10' r='2.6' fill='%23fff'/%3E%3C/svg%3E")
 WEEKDAYS = "월화수목금토일"
 FONT_CSS = ("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/"
             "pretendardvariable-dynamic-subset.min.css")
@@ -128,6 +135,7 @@ h2 small{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--chi
 .arch a[aria-current]{background:var(--brand-soft);color:var(--brand);font-weight:700}
 .arch span{color:var(--muted)}
 .warn{margin-top:1.5rem;font-size:.88rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:.7rem 1rem}
+.foot{margin:2.5rem 0 0;font-size:.82rem;color:var(--muted);text-align:center}
 .warn a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 """
 
@@ -222,7 +230,6 @@ def _paper(p):
              if (p.get("thumbnail") or "").startswith("https://") else "")
     meta = _meta([
         f'<span class="vote">{_icon("up")}{escape(str(p["upvotes"]))}</span>' if p.get("upvotes") else "",
-        escape(p["org"]) if p.get("org") else "",
         f'발표 {_short(p["published"])}' if p.get("published") else "",
         f'<a class="btn" href="{_href(p["arxiv"])}">arXiv{_icon("ext")}</a>' if p.get("arxiv") else "",
     ])
@@ -241,10 +248,20 @@ def _news(n):
             + "</article>")
 
 
-def _page(title, body):
+def _page(title, body, description=SITE_DESCRIPTION, path=""):
+    """One HTML page. The description and image are what chat apps show when the link is shared."""
+    desc = escape(description, quote=True)
     return (f'<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
             f"<title>{escape(title)}</title>"
+            f'<meta name="description" content="{desc}">'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="{SITE_TITLE}">'
+            f'<meta property="og:title" content="{escape(title, quote=True)}">'
+            f'<meta property="og:description" content="{desc}">'
+            f'<meta property="og:url" content="{SITE_URL}{path}">'
+            f'<meta property="og:image" content="{SITE_URL}og.png">'
+            f'<meta name="twitter:card" content="summary_large_image">'
+            f'<link rel="icon" href="{FAVICON}">'
             f'<link rel="stylesheet" href="{FONT_CSS}"><style>{CSS}</style></head>'
             f"<body>{body}</body></html>\n")
 
@@ -304,6 +321,9 @@ def render_report(report, all_dates):
                           for s in report["failed_sources"])
         main.append(f'<p class="warn">오늘 읽지 못한 출처: {names} (직접 확인해 보세요)</p>')
 
+    main.append('<p class="foot">AI가 자동으로 요약한 내용이며 사람이 검토하지 않았습니다. '
+                '중요한 내용은 링크된 원문에서 확인하세요.</p>')
+
     side = []
     keywords = []
     for r in github:
@@ -325,10 +345,10 @@ def render_report(report, all_dates):
 
     body = (_bar(tabs, days) + f'<div class="page"><main>{"".join(main)}</main>'
             f'<aside class="side">{"".join(side)}</aside></div>')
-    return _page(f"{SITE_TITLE} {d}", body)
+    return _page(f"{SITE_TITLE} {_short(d)}", body, report["headline"], d + ".html")
 
 
-def build_site(reports_dir, out_dir):
+def build_site(reports_dir, out_dir, static_dir=None):
     os.makedirs(out_dir, exist_ok=True)
     reports = {}
     for path in sorted(glob.glob(os.path.join(reports_dir, "*.json"))):
@@ -351,4 +371,8 @@ def build_site(reports_dir, out_dir):
         write("index.html", _page(SITE_TITLE, _bar("", "") + '<div class="page"><main><section class="hero">'
                                               '<h1>첫 리포트가 아직 나오지 않았습니다.</h1></section></main></div>'))
     write(".nojekyll", "")
+    if static_dir and os.path.isdir(static_dir):
+        for name in sorted(os.listdir(static_dir)):
+            shutil.copyfile(os.path.join(static_dir, name), os.path.join(out_dir, name))
+            written.append(name)
     return written

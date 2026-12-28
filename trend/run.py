@@ -67,7 +67,7 @@ def main(argv=None):
         if args.command == "daily":
             daily()
         else:
-            print("built:", len(render.build_site(REPORTS_DIR, args.out)), "files in", args.out)
+            print("built:", len(render.build_site(REPORTS_DIR, args.out, os.path.join(ROOT, "static"))), "files in", args.out)
     except Exception as e:
         print(f"failed: {type(e).__name__}: {e}", file=sys.stderr)
         return 1
