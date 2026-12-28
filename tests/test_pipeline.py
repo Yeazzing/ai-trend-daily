@@ -231,6 +231,14 @@ class RenderTest(unittest.TestCase):
         self.assertIn('src="https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/p1.png"', page)
         self.assertNotIn("<script>x", page)
 
+    def test_tech_keywords_link_to_a_search(self):
+        r = self.report()
+        r["github"][0]["tech"] = ["MCP 연결", "C++ & CUDA"]
+        page = render.render_report(r, ["2026-12-28"])
+        self.assertIn('href="https://www.google.com/search?q=MCP%20%EC%97%B0%EA%B2%B0"', page)
+        self.assertIn('href="https://www.google.com/search?q=C%2B%2B%20%26%20CUDA"', page)
+        self.assertNotIn("이 사이트는", page)
+
     def test_failed_source_links_to_its_page(self):
         r = self.report()
         r["failed_sources"] = [{"name": "Google DeepMind", "url": "https://deepmind.google/blog/"}]

@@ -2,6 +2,7 @@
 import glob
 import json
 import os
+import urllib.parse
 from datetime import date
 from html import escape
 
@@ -118,13 +119,13 @@ h2 small{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--chi
 .box{padding:1.1rem 1.2rem}
 .box h4{margin:0 0 .7rem;font-size:.9rem;font-weight:800;color:var(--ink)}
 .kw{display:flex;flex-wrap:wrap;gap:.35rem}
-.kw span{font-size:.8rem;font-weight:600;background:var(--chip);border-radius:7px;padding:.1rem .55rem}
+.kw a{font-size:.8rem;font-weight:600;background:var(--chip);border-radius:7px;padding:.1rem .55rem}
+.kw a:hover{background:var(--brand-soft);color:var(--brand)}
 .arch{display:grid;gap:.15rem;margin:0;padding:0;list-style:none;font-size:.9rem;font-variant-numeric:tabular-nums}
 .arch a{display:flex;justify-content:space-between;padding:.3rem .5rem;border-radius:8px;color:var(--body)}
 .arch a:hover{background:var(--chip)}
 .arch a[aria-current]{background:var(--brand-soft);color:var(--brand);font-weight:700}
 .arch span{color:var(--muted)}
-.about{font-size:.84rem;color:var(--muted);line-height:1.65}
 .warn{margin-top:1.5rem;font-size:.88rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:.7rem 1rem}
 .warn a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 """
@@ -144,6 +145,10 @@ def _href(url):
 
 def _link(url, label):
     return f'<a href="{_href(url)}">{escape(label)}</a>'
+
+
+def _search_url(keyword):
+    return "https://www.google.com/search?q=" + urllib.parse.quote(keyword)
 
 
 def _pretty_date(d):
@@ -306,7 +311,9 @@ def render_report(report, all_dates):
                 keywords.append(t)
     if keywords:
         side.append('<div class="card box"><h4>오늘 등장한 기술</h4><div class="kw">'
-                    + "".join(f"<span>{escape(k)}</span>" for k in keywords[:18]) + "</div></div>")
+                    + "".join(f'<a href="{_href(_search_url(k))}" target="_blank" rel="noopener" '
+                              f'title="{escape(k, quote=True)} 검색">{escape(k)}</a>'
+                              for k in keywords[:18]) + "</div></div>")
     if len(dates) > 1:
         current = ' aria-current="page"'
         rows = "".join(
@@ -314,8 +321,6 @@ def render_report(report, all_dates):
             f'{_short(x)}<span>{WEEKDAYS[date.fromisoformat(x).weekday()]}</span></a></li>'
             for x in list(reversed(dates))[:14])
         side.append(f'<div class="card box"><h4>지난 리포트</h4><ul class="arch">{rows}</ul></div>')
-    side.append('<div class="card box about"><h4>이 사이트는</h4>매일 오전 9시에 GitHub 트렌딩, 인기 논문, '
-                '기업 발표를 자동으로 모아 AI가 요약합니다. 사람이 검토하지 않으니 중요한 내용은 원문에서 확인하세요.</div>')
 
     body = (_bar(tabs, days) + f'<div class="page"><main>{"".join(main)}</main>'
             f'<aside class="side">{"".join(side)}</aside></div>')
