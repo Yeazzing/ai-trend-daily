@@ -40,6 +40,9 @@
   "lusor-ai/lusor": {
    "date": "2026-12-28"
   },
+  "openai/whisper": {
+   "date": "2026-12-28"
+  },
   "opendatalab/MinerU": {
    "date": "2026-12-28"
   }

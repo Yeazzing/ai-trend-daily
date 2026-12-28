@@ -222,6 +222,15 @@ class RenderTest(unittest.TestCase):
         self.assertNotIn("<b>소개</b>", page)
         self.assertIn("Bad &lt;Feed&gt;", page)
 
+    def test_images_come_from_known_hosts_only(self):
+        r = self.report()
+        r["github"][0]["repo"] = 'o"><script>x/r1'
+        r["papers"][0]["thumbnail"] = "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/p1.png"
+        page = render.render_report(r, ["2026-12-28"])
+        self.assertIn('src="https://github.com/o&quot;&gt;&lt;script&gt;x.png?size=96"', page)
+        self.assertIn('src="https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/p1.png"', page)
+        self.assertNotIn("<script>x", page)
+
     def test_failed_source_links_to_its_page(self):
         r = self.report()
         r["failed_sources"] = [{"name": "Google DeepMind", "url": "https://deepmind.google/blog/"}]
@@ -237,7 +246,7 @@ class RenderTest(unittest.TestCase):
 
     def test_sections_and_dates_are_shown(self):
         page = render.render_report(self.report(), ["2026-12-27", "2026-12-28"])
-        for text in ("2026년 12월 28일 (월)", "오늘의 기술 흐름", "GitHub 트렌딩", "논문",
+        for text in ("2026년 12월 28일 (월)", "오늘의 흐름", "GitHub 트렌딩", "논문",
                      "기업 발표·릴리스", "AI와 직접 관련 없는 리포", "오늘 읽지 못한 출처",
                      'href="2026-12-27.html"', "지난 리포트"):
             self.assertIn(text, page)
@@ -246,7 +255,7 @@ class RenderTest(unittest.TestCase):
         r = self.report()
         r.update(papers=[], news=[], failed_sources=[], themes=[])
         page = render.render_report(r, ["2026-12-28"])
-        for text in ("<h2>논문</h2>", "기업 발표·릴리스", "오늘 읽지 못한 출처", "지난 리포트"):
+        for text in ('id="papers"', "기업 발표·릴리스", "오늘 읽지 못한 출처", "지난 리포트", 'id="flow"'):
             self.assertNotIn(text, page)
 
     def test_build_site_writes_each_day_and_latest_as_index(self):

@@ -38,7 +38,7 @@ def assemble(raw, items, date, failed_sources, model):
         placed.add(entry["id"])
         release = item.get("latest_release") or {}
         github.append({
-            "repo": item["repo"], "url": item["url"],
+            "repo": item["repo"], "url": item["url"], "language": item.get("language"),
             "stars": item.get("stars"), "stars_gained": item.get("stars_gained"),
             "created_at": item.get("created_at"), "release_date": release.get("published"),
             "commits_last_7d": item.get("commits_last_7d"),
@@ -67,7 +67,7 @@ def assemble(raw, items, date, failed_sources, model):
         papers.append({
             "paper_id": item["paper_id"], "title": item["title"], "url": item["url"],
             "arxiv": item.get("arxiv"), "published": item.get("published"),
-            "upvotes": item.get("upvotes"),
+            "upvotes": item.get("upvotes"), "thumbnail": item.get("thumbnail"), "org": item.get("org"),
             "headline": _text(entry.get("headline")), "body": _text(entry.get("body")),
         })
 

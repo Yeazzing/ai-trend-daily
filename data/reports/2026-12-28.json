@@ -1,11 +1,11 @@
 {
  "date": "2026-12-28",
  "model": "gpt-6-luna",
- "headline": "에이전트가 도구와 작업 환경을 다루는 방식이 연구의 중심으로 들어오고 있습니다. 동시에 문서·공간 이해와 추론 비용을 줄이는 기술도 눈에 띕니다.",
+ "headline": "에이전트가 스스로 작업 틀을 고치고, 바뀌는 요구를 따라가는 능력을 재는 흐름이 두드러집니다. 문서·음성·실세계 기기까지 다루는 도구와 추론 시스템도 함께 넓어지고 있습니다.",
  "themes": [
   {
-   "name": "에이전트의 작업 지속성과 검증",
-   "explanation": "요청이 바뀌는 동안에도 이전 기능이 유지되는지, 에이전트가 자기 작업 환경을 개선할 수 있는지를 평가하는 연구가 나왔습니다. 웹 탐색과 모바일 조작, 코딩 세션을 이어 가는 도구와 함께 보면 장기 작업 에이전트를 시험할 때 필요한 조건이 선명해집니다.",
+   "name": "에이전트의 작업 방식과 장기 수행을 평가합니다",
+   "explanation": "모델 자체를 바꾸지 않고 에이전트의 도구·기억·계획 방식을 고쳐 성능을 높일 수 있는지 시험합니다. 사용자의 요구가 계속 바뀌는 코딩 과제도 이전 기능이 제대로 남았는지까지 확인하는 쪽으로 평가가 세밀해집니다.",
    "refs": [
     {
      "label": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
@@ -16,40 +16,56 @@
      "url": "https://huggingface.co/papers/2612.41450"
     },
     {
+     "label": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+     "url": "https://huggingface.co/papers/2612.39353"
+    },
+    {
+     "label": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+     "url": "https://huggingface.co/papers/2612.41368"
+    },
+    {
      "label": "Panniantong/Agent-Reach",
      "url": "https://github.com/Panniantong/Agent-Reach"
     },
     {
-     "label": "agegr/pi-web",
-     "url": "https://github.com/agegr/pi-web"
-    },
-    {
-     "label": "lusor-ai/lusor",
-     "url": "https://github.com/lusor-ai/lusor"
+     "label": "google-gemini/demolab",
+     "url": "https://github.com/google-gemini/demolab"
     }
    ]
   },
   {
-   "name": "공간·문서 정보를 함께 읽는 멀티모달 모델",
-   "explanation": "영상에서 장면의 기하와 질문 답변을 한 번에 다루려는 연구가 제시됐습니다. 복잡한 문서에서 표·수식·그림을 구조화하는 도구와 로봇 학습 환경까지 이어져, 비정형 입력을 실제 작업에 연결하는 흐름이 보입니다.",
+   "name": "언어 모델을 현실의 공간과 기기에 연결합니다",
+   "explanation": "영상에서 공간 구조를 읽고 재구성하거나, 로봇이 연습할 가상 환경을 만드는 연구가 이어집니다. 실제 휴대폰 앱을 에이전트가 조작하는 도구도 있어, 화면과 물리 환경에서의 행동을 시험하는 실험이 쉬워집니다.",
    "refs": [
     {
      "label": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
      "url": "https://huggingface.co/papers/2612.41456"
     },
     {
+     "label": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+     "url": "https://huggingface.co/papers/2612.37610"
+    },
+    {
      "label": "MoRA-World: A World Robots Can Practice In",
      "url": "https://huggingface.co/papers/2612.40964"
     },
     {
-     "label": "opendatalab/MinerU",
-     "url": "https://github.com/opendatalab/MinerU"
+     "label": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+     "url": "https://huggingface.co/papers/2612.41454"
+    },
+    {
+     "label": "lusor-ai/lusor",
+     "url": "https://github.com/lusor-ai/lusor"
+    },
+    {
+     "label": "NVIDIA/warp",
+     "url": "https://github.com/NVIDIA/warp"
     }
    ]
   },
   {
-   "name": "긴 문맥 추론의 메모리와 안정성",
-   "explanation": "하이브리드 모델에서는 KV 항목을 비우는 방식이 반복 출력 문제를 일으킬 수 있다는 분석이 나왔고, 다른 연구는 KV 캐시를 작은 코드로 압축해 직접 참조하는 방법을 제안했습니다. 서빙에서 메모리를 아끼면서도 모델 동작을 유지하는 일이 여전히 중요한 과제입니다.",
+   "name": "모델 추론과 실행 환경의 효율을 다듬습니다",
+   "explanation": "긴 문맥에서 메모리를 차지하는 KV 캐시를 압축하는 방식과, 하이브리드 모델에서 상태를 이어갈 때 생기는 문제를 분석한 연구가 나왔습니다. 서빙 프레임워크의 새 릴리스도 여러 모델과 가속기 조합을 다루며 실행 범위를 넓힙니다.",
    "refs": [
     {
      "label": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
@@ -58,6 +74,10 @@
     {
      "label": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
      "url": "https://huggingface.co/papers/2612.40502"
+    },
+    {
+     "label": "Nesterov Policy Optimization",
+     "url": "https://huggingface.co/papers/2612.41057"
     },
     {
      "label": "v0.36.0",
@@ -70,91 +90,95 @@
   {
    "repo": "opendatalab/MinerU",
    "url": "https://github.com/opendatalab/MinerU",
-   "stars": "87,662",
+   "language": "Python",
+   "stars": "87,666",
    "stars_gained": "963",
    "created_at": "2024-02-29",
    "release_date": "2026-12-26",
    "commits_last_7d": "100+",
-   "headline": "PDF와 Office 문서의 글·표·수식·그림을 검색과 에이전트 처리에 쓸 수 있는 구조로 바꿉니다.",
-   "body": "12월 26일 버전은 그림과 표 같은 시각 요소를 설명문·각주와 함께 찾는 기능과 좌표 규약 변경을 담았습니다. 논문이나 스캔 자료를 검색용 데이터로 만들고 원문 위치까지 확인해야 하는 연구실 작업에 써볼 만합니다.",
+   "headline": "PDF와 Office 문서를 표·수식·그림까지 구조화해 검색과 RAG에 쓸 수 있습니다.",
+   "body": "12월 26일 버전은 그림과 표 등에 캡션·각주를 연결해 원문에서 위치를 찾는 방식을 손봤고, 좌표 표현 규격도 Middle JSON 2.1로 올렸습니다. 논문이나 스캔 자료를 읽혀야 할 때, 추출 결과를 원문 위치와 대조하며 데이터셋을 만들기 좋습니다.",
    "tech": [
     "OCR·레이아웃 분석",
-    "PDF·OFD 파싱",
+    "PDF·Office 파싱",
     "Markdown·구조화 JSON",
-    "문서 좌표 bbox",
-    "다국어 전문 검색"
+    "원문 좌표 추적",
+    "로컬 WebUI"
    ]
   },
   {
    "repo": "NVIDIA/warp",
    "url": "https://github.com/NVIDIA/warp",
+   "language": "Python",
    "stars": "8,373",
    "stars_gained": "230",
    "created_at": "2022-03-18",
    "release_date": "2026-12-12",
    "commits_last_7d": 13,
-   "headline": "Python 함수로 GPU 시뮬레이션과 미분 가능한 연산 커널을 작성해 머신러닝 파이프라인에 연결합니다.",
-   "body": "지난 7일 동안 커밋이 13건 이어져 현재도 개발이 진행 중입니다. 물리 시뮬레이션이나 로보틱스 연산을 학습 과정에 넣고, PyTorch·JAX와 함께 실험할 때 살펴볼 만합니다.",
+   "headline": "Python 코드로 GPU 시뮬레이션과 미분 가능한 계산 커널을 작성할 수 있습니다.",
+   "body": "지난 7일 동안 커밋이 13건 이어져 개발이 활발합니다. 물리 시뮬레이션이나 로보틱스 환경을 만들면서 계산 결과를 PyTorch·JAX 학습 과정에 연결해야 할 때 시험해볼 만합니다.",
    "tech": [
-    "Python JIT 커널",
-    "CUDA 가속",
-    "미분 가능한 연산",
-    "PyTorch·JAX 연동",
-    "물리·로보틱스 시뮬레이션"
+    "JIT GPU 커널",
+    "CUDA",
+    "미분 가능한 시뮬레이션",
+    "PyTorch·JAX 연동"
+   ]
+  },
+  {
+   "repo": "openai/whisper",
+   "url": "https://github.com/openai/whisper",
+   "language": "Python",
+   "stars": "116,563",
+   "stars_gained": "204",
+   "created_at": "2022-09-16",
+   "release_date": "2025-06-26",
+   "commits_last_7d": 0,
+   "headline": "다국어 음성을 텍스트로 바꾸고 음성 번역과 언어 식별을 함께 처리할 수 있습니다.",
+   "body": "음성 인식·번역·언어 식별·음성 구간 감지를 하나의 모델로 다루는 구성입니다. 인터뷰나 강의 녹음을 전사해 분석하거나, 음성 데이터 처리 파이프라인의 기준선을 마련할 때 유용합니다.",
+   "tech": [
+    "Transformer seq2seq",
+    "다국어 음성 인식",
+    "음성 번역",
+    "언어 식별·구간 감지",
+    "ffmpeg"
    ]
   },
   {
    "repo": "Panniantong/Agent-Reach",
    "url": "https://github.com/Panniantong/Agent-Reach",
-   "stars": "127,693",
+   "language": "Python",
+   "stars": "127,696",
    "stars_gained": "1,913",
    "created_at": "2026-02-24",
    "release_date": "2026-12-22",
    "commits_last_7d": 39,
-   "headline": "CLI 하나로 여러 온라인 플랫폼의 게시물·자막·저장소 정보를 에이전트가 읽게 합니다.",
-   "body": "12월 22일 버전에는 웹 페이지가 제한되면 다른 읽기 경로를 쓰고, 잘못된 페이지 응답을 성공으로 처리하지 않는 수정이 들어갔습니다. 논문 토론이나 개발자 커뮤니티, 영상 자료를 모아 조사하는 에이전트를 만들 때 유용합니다.",
+   "headline": "에이전트가 여러 커뮤니티와 영상 사이트를 검색하고 본문·자막을 읽게 할 수 있습니다.",
+   "body": "지난 7일간 커밋이 39건 있었고, 12월 22일 릴리스에서는 웹 페이지 읽기와 YouTube 자막 처리의 예외 대응을 손봤습니다. 연구 주제의 반응을 Reddit·Bilibili 등에서 살피거나, 영상 자막을 모아 요약하는 에이전트를 만들 때 써볼 수 있습니다.",
    "tech": [
+    "MCP",
     "에이전트 CLI",
-    "MCP 연동",
-    "웹·소셜 검색",
-    "YouTube 자막 읽기",
-    "로컬 로그인 상태 활용"
+    "웹 검색·페이지 읽기",
+    "커뮤니티 수집",
+    "YouTube 자막"
    ]
   },
   {
    "repo": "lusor-ai/lusor",
    "url": "https://github.com/lusor-ai/lusor",
-   "stars": "2,098",
+   "language": "TypeScript",
+   "stars": "2,099",
    "stars_gained": "58",
    "created_at": "2026-10-01",
    "release_date": "2026-12-28",
    "commits_last_7d": "100+",
-   "headline": "에이전트나 코드에서 실제 iPhone·Android 앱을 조작하고 모바일 작업 흐름을 시험합니다.",
-   "body": "오늘 공개된 버전은 Pi용 독립 확장 기능을 추가했습니다. 시뮬레이터만으로 확인하기 어려운 실제 앱의 화면과 상태를 다루는 모바일 에이전트 실험에 맞습니다.",
+   "headline": "에이전트나 코드에서 실제 iPhone·Android 앱을 조작하고 테스트할 수 있습니다.",
+   "body": "오늘 릴리스에 Pi용 독립 확장이 추가됐고, 지난 7일 커밋도 100건을 넘었습니다. 정해진 모바일 동작을 반복 실행하거나 화면이 달라지는 상황에서 에이전트가 이어서 조작하는 실험에 활용할 만합니다.",
    "tech": [
-    "실기기 모바일 자동화",
-    "원격 MCP",
+    "MCP",
     "Android ADB",
-    "Android Chrome CDP",
-    "iOS WebDriverAgent"
-   ]
-  },
-  {
-   "repo": "agegr/pi-web",
-   "url": "https://github.com/agegr/pi-web",
-   "stars": "9,678",
-   "stars_gained": "200",
-   "created_at": "2026-03-22",
-   "release_date": "2026-12-27",
-   "commits_last_7d": "100+",
-   "headline": "브라우저에서 Pi 에이전트의 대화를 이어 가고 프로젝트 파일과 설정을 함께 관리합니다.",
-   "body": "12월 27일 버전이 공개됐고 데스크톱 앱 배포 항목도 갱신됐습니다. 에이전트 세션을 프로젝트별로 다시 열거나, Git worktree를 오가며 코드와 대화를 함께 살펴볼 때 편리합니다.",
-   "tech": [
-    "Pi 세션 파일 연동",
-    "브라우저 기반 작업공간",
-    "Git worktree 전환",
-    "모델·플러그인 설정",
-    "프로젝트 파일 미리보기"
+    "iOS WebDriverAgent",
+    "Playwright·CDP",
+    "실기기 자동화"
    ]
   }
  ],
@@ -163,56 +187,46 @@
    "repo": "Thysrael/Horizon",
    "url": "https://github.com/Thysrael/Horizon",
    "ai_related": true,
-   "one_line": "AI로 뉴스와 GitHub 동향을 모으는 브리핑 도구"
+   "one_line": "AI로 뉴스 모아 요약하는 레이더"
   },
   {
    "repo": "0x0funky/agent-sprite-forge",
    "url": "https://github.com/0x0funky/agent-sprite-forge",
    "ai_related": true,
-   "one_line": "에이전트로 픽셀 아트와 브라우저 게임을 만드는 도구"
+   "one_line": "에이전트로 픽셀 아트를 만드는 도구"
   },
   {
    "repo": "sergebulaev/linkedin-skills",
    "url": "https://github.com/sergebulaev/linkedin-skills",
    "ai_related": true,
-   "one_line": "Claude·Codex로 LinkedIn 글을 다듬는 스킬 모음"
+   "one_line": "LinkedIn 글쓰기를 돕는 에이전트 스킬"
   },
   {
    "repo": "google/or-tools",
    "url": "https://github.com/google/or-tools",
    "ai_related": false,
-   "one_line": "조합 최적화와 차량 경로를 푸는 최적화 도구"
+   "one_line": "조합 최적화와 경로 탐색 도구"
   },
   {
    "repo": "google-gemini/demolab",
    "url": "https://github.com/google-gemini/demolab",
    "ai_related": true,
-   "one_line": "Gemini 데모 제작용 에이전트 스킬 모음"
-  },
-  {
-   "repo": "openai/whisper",
-   "url": "https://github.com/openai/whisper",
-   "ai_related": true,
-   "one_line": "다국어 음성 인식·번역 모델과 실행 코드"
+   "one_line": "Gemini 데모 제작용 에이전트 스킬"
   },
   {
    "repo": "HeyPuter/everything",
    "url": "https://github.com/HeyPuter/everything",
    "ai_related": false,
-   "one_line": "오피스·창작·협업 앱을 다시 만드는 프로젝트"
+   "one_line": "오피스·디자인 앱 대체품 모음"
+  },
+  {
+   "repo": "agegr/pi-web",
+   "url": "https://github.com/agegr/pi-web",
+   "ai_related": true,
+   "one_line": "Pi 코딩 에이전트용 브라우저 UI"
   }
  ],
  "papers": [
-  {
-   "paper_id": "2612.41291",
-   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-   "url": "https://huggingface.co/papers/2612.41291",
-   "arxiv": "https://arxiv.org/abs/2612.41291",
-   "published": "2026-12-24",
-   "upvotes": 239,
-   "headline": "요구사항이 계속 바뀌는 게임 개발에서 코딩 에이전트의 기능 유지 여부를 평가합니다.",
-   "body": "기존처럼 마지막 요청만 확인하는 대신, 65개 브라우저 게임과 529개 사용자 요청의 이력을 기준으로 각 빌드에서 무엇을 시험할지 정합니다. 기능이 언제 깨졌는지와 요청한 변경이 계속 반영됐는지를 추적해, 여러 차례 수정하는 코딩 에이전트를 평가하는 기준을 제시합니다."
-  },
   {
    "paper_id": "2612.41450",
    "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
@@ -220,8 +234,22 @@
    "arxiv": "https://arxiv.org/abs/2612.41450",
    "published": "2026-12-24",
    "upvotes": 189,
-   "headline": "모델 가중치는 고정한 채 에이전트가 자기 하네스를 개선할 수 있는지 시험합니다.",
-   "body": "에이전트가 작업 기록을 바탕으로 Pi 하네스를 고치는 과정을 반복해서 평가하는 벤치마크입니다. 모델 자체를 바꾸지 않고 프롬프트·도구·컨텍스트 운용을 손보는 접근이 새로운 작업에도 통하는지 연구할 수 있게 합니다."
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41450.png",
+   "org": "Natural and Artificial Intelligence Lab",
+   "headline": "모델 가중치는 고정한 채 에이전트의 작업 틀만 고쳐 성능을 높일 수 있는지 재는 RSIBench를 제안합니다.",
+   "body": "에이전트가 작업 기록을 바탕으로 오픈소스 Pi 하네스를 수정하고, 그 개선이 보지 못한 과제에도 이어지는지 시험합니다. 모델 학습과 에이전트 운용 환경 개선을 분리해 비교하려는 연구자에게 유용한 평가 기준입니다."
+  },
+  {
+   "paper_id": "2612.41291",
+   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+   "url": "https://huggingface.co/papers/2612.41291",
+   "arxiv": "https://arxiv.org/abs/2612.41291",
+   "published": "2026-12-24",
+   "upvotes": 239,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41291.png",
+   "org": "3dgameagentbench",
+   "headline": "사용자 요구가 바뀌는 동안 게임 기능이 유지되는지 확인하는 코딩 에이전트 벤치마크를 제안합니다.",
+   "body": "65개 브라우저 3D 게임에서 나온 529개 요청을 따라가며, 각 빌드의 변경 이력에 맞춰 어떤 동작을 시험할지 정합니다. 마지막 요청만 확인하거나 과거 테스트를 무조건 반복하는 방식보다, 기능이 언제 깨졌고 수정 요구가 반영됐는지 개발 과정에서 파악하기 쉽습니다."
   },
   {
    "paper_id": "2612.40502",
@@ -230,8 +258,10 @@
    "arxiv": "https://arxiv.org/abs/2612.40502",
    "published": "2026-12-24",
    "upvotes": 15,
-   "headline": "모든 레이어의 KV 값을 토큰당 2KB 코드로 묶어 직접 참조하는 캐시 압축 방식을 제안합니다.",
-   "body": "기존처럼 압축한 값을 다시 bf16 키·값으로 풀지 않고, 융합 Triton 커널이 공유 코드에 직접 접근합니다. Qwen3-4B에서 토큰당 저장량을 64~72배 줄였다고 보고해, 긴 문맥 추론의 GPU 메모리와 대역폭을 다루는 연구에 참고가 됩니다."
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40502.png",
+   "org": null,
+   "headline": "모든 층의 KV를 토큰당 2KB 코드로 압축해 긴 문맥 추론의 메모리 부담을 줄입니다.",
+   "body": "층마다 키와 값을 따로 저장하는 대신 하나의 공유 int4 코드에 담고, Triton 커널에서 압축을 풀지 않은 채 바로 사용합니다. 가중치를 고정한 상태에서 압축기를 학습하는 방식이라, 긴 문맥을 여러 개 동시에 처리하려는 시스템 연구에 참고할 만합니다."
   },
   {
    "paper_id": "2612.32186",
@@ -240,8 +270,10 @@
    "arxiv": "https://arxiv.org/abs/2612.32186",
    "published": "2026-12-19",
    "upvotes": 79,
-   "headline": "하이브리드 언어 모델에서 KV 항목을 비울 때 반복 출력이 생기는 원인을 분석합니다.",
-   "body": "9개 하이브리드 모델 계열에서 과거 KV 항목을 제거하면서 순환 상태를 유지하면 심한 반복이 나타나지만, 순수 어텐션 모델에서는 같은 현상이 관찰되지 않았습니다. 상태를 이어 붙이는 경계 처리와 attention sink의 관계를 밝혀, 긴 문맥 서빙에서 캐시를 비우는 전략을 점검할 근거를 줍니다."
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.32186.png",
+   "org": null,
+   "headline": "하이브리드 언어 모델에서 캐시를 비울 때 순환 상태를 유지하면 반복 루프가 생길 수 있음을 분석합니다.",
+   "body": "9개 하이브리드 모델 계열을 살펴, 과거 KV 항목을 제거하면서 유효한 순환 상태를 이어갈 때 주의가 필요한 이유를 설명합니다. 긴 문맥 서빙에서 메모리 절약만 보고 상태를 넘기면 안 되며, 캐시 경계에서의 동작도 검증해야 한다는 점을 짚습니다."
   },
   {
    "paper_id": "2612.41456",
@@ -250,8 +282,10 @@
    "arxiv": "https://arxiv.org/abs/2612.41456",
    "published": "2026-12-24",
    "upvotes": 61,
-   "headline": "영상 스트림에서 공간 질문 답변과 깊이·카메라 자세 복원을 한 번에 수행하는 MLLM을 제안합니다.",
-   "body": "기하 복원과 언어적 추론을 별도 모델로 나누지 않고, 하나의 인과적 처리 과정에서 깊이와 카메라 자세를 예측하면서 질문에도 답합니다. 스트리밍 영상에서 공간 이해와 3D 재구성을 함께 다루려는 연구자에게 통합 설계의 한 방향을 보여줍니다."
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41456.png",
+   "org": "H-EmbodVis",
+   "headline": "하나의 MLLM이 스트리밍 영상의 공간 추론과 3D 재구성을 함께 수행하는 Uspace를 제안합니다.",
+   "body": "별도 3D 모듈에 의존하는 대신, 같은 은닉 상태에서 질문 답변과 프레임별 깊이·카메라 자세를 예측합니다. 영상이 들어오는 동안 공간을 파악하고 응답 시점도 정해야 하는 멀티모달 시스템 연구에 의미가 있습니다."
   }
  ],
  "news": [
@@ -260,16 +294,16 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
    "source": "Google DeepMind",
    "published": "2026-12-27",
-   "headline": "Gemini를 널리 쓰이는 암호 체계를 깨는 데 악용하지 않도록 전용 안전장치를 다룹니다.",
-   "body": "AI나 양자 컴퓨터를 이용한 암호 분석이 일부 널리 쓰이는 체계에 위협이 될 수 있다는 점을 배경으로 삼았습니다. 모델의 보안 경계와 암호 기술의 위험을 함께 살펴보는 개발자에게 관련성이 있습니다."
+   "headline": "Google DeepMind가 Gemini의 암호 분석 악용을 막기 위한 별도 안전장치를 발표했습니다.",
+   "body": "발표의 초점은 Gemini가 널리 쓰이는 암호 체계를 깨는 데 이용되지 않도록 하는 데 있습니다. 암호 분석 관련 기능을 다루는 개발자는 모델의 안전 경계가 강화되는 흐름을 살펴볼 필요가 있습니다."
   },
   {
    "title": "v0.36.0",
    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
    "source": "vLLM 릴리스",
    "published": "2026-12-25",
-   "headline": "vLLM 0.36.0에서 새 모델과 멀티모달 처리, 여러 하드웨어 조합 지원이 크게 늘었습니다.",
-   "body": "이번 릴리스에는 1,055개 커밋이 들어갔고 427명이 참여했습니다. Qwen4 MoE의 NVIDIA·AMD ROCm·Intel XPU 지원과 Molmo3 멀티모달 처리, 음성 인식 모델 지원 등이 포함돼 여러 모델과 가속기에서 추론 서버를 운영하는 개발자의 선택지가 넓어졌습니다."
+   "headline": "vLLM 0.36.0이 새 모델과 멀티모달 지원을 넓히고 1,055개 커밋을 반영했습니다.",
+   "body": "Qwen4 MoE를 NVIDIA·AMD ROCm·Intel XPU에서 다루고, Molmo3와 음성 인식 모델도 추가했습니다. 여러 가속기에서 새 모델을 서빙하거나 멀티모달 추론을 시험하는 개발자는 지원 범위를 확인할 만합니다."
   }
  ],
  "failed_sources": []

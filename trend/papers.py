@@ -20,6 +20,9 @@ def parse_daily_papers(data):
             "published": (p.get("publishedAt") or "")[:10] or None,
             "upvotes": p.get("upvotes") or 0,
             "summary": strip_html(p.get("summary"))[:700],
+            "thumbnail": entry.get("thumbnail") or None,
+            "org": ((entry.get("organization") or {}).get("fullname")
+                    or (entry.get("organization") or {}).get("name")),
         })
     papers.sort(key=lambda x: -x["upvotes"])
     return papers[:MAX_CANDIDATES]
