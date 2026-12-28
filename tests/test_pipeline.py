@@ -135,6 +135,13 @@ class AssembleTest(unittest.TestCase):
         last = self.build()["github_rest"][-1]
         self.assertEqual((last["ai_related"], last["one_line"]), (False, "최적화 도구"))
 
+    def test_item_ids_leaked_into_prose_are_removed(self):
+        self.raw["headline"] = "오늘은 RSIBench(P2)와 MinerU (G1, G3)가 주목받았습니다."
+        self.raw["themes"][0]["explanation"] = "Uspace(P4)는 GPT(3세대)와 다릅니다."
+        out = self.build()
+        self.assertEqual(out["headline"], "오늘은 RSIBench와 MinerU가 주목받았습니다.")
+        self.assertEqual(out["themes"][0]["explanation"], "Uspace는 GPT(3세대)와 다릅니다.")
+
     def test_missing_headline_is_rejected(self):
         self.raw["headline"] = "  "
         with self.assertRaises(ValueError):

@@ -1,9 +1,14 @@
 """Turns the model's picks into the stored report. Links and numbers come from collected data only."""
+import re
+
 MAX_PER_KIND = 5
+
+# Item ids are for the model's bookkeeping. If one leaks into prose, e.g. "RSIBench(P2)", remove it.
+_ID_NOTE = re.compile(r"\s*\(\s*[GPN]\d+(?:\s*[,·]\s*[GPN]\d+)*\s*\)")
 
 
 def _text(value):
-    return value.strip() if isinstance(value, str) else ""
+    return _ID_NOTE.sub("", value).strip() if isinstance(value, str) else ""
 
 
 def _entries(raw, key, prefix, items):

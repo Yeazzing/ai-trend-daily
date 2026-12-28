@@ -63,11 +63,11 @@ img{max-width:100%}
 h2{display:flex;align-items:center;gap:.6rem;margin:2.6rem 0 1rem;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 h2 small{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:.05rem .6rem}
 
-.themes{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin-top:1rem}
-.theme{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
-.theme .n{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:8px;background:var(--brand);color:#fff;font-size:.85rem;font-weight:800}
-.theme h3{margin:.6rem 0 .3rem;font-size:1.05rem;line-height:1.45;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
-.theme p{margin:0;font-size:.95rem}
+.themes{display:grid;gap:.9rem;margin-top:1rem}
+.theme{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:0 1rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.35rem;box-shadow:var(--shadow)}
+.theme .n{display:grid;place-items:center;width:2rem;height:2rem;border-radius:9px;background:var(--brand);color:#fff;font-size:.9rem;font-weight:800}
+.theme h3{margin:.1rem 0 .3rem;font-size:1.12rem;line-height:1.45;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.theme p{margin:0;font-size:.98rem}
 .refs{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.7rem}
 .refs a{font-size:.78rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:.05rem .45rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
@@ -281,9 +281,9 @@ def render_report(report, all_dates):
         cards = []
         for n, t in enumerate(report["themes"], 1):
             refs = "".join(_link(r["url"], r["label"]) for r in t.get("refs", [])[:3])
-            cards.append(f'<div class="theme"><span class="n">{n}</span><h3>{escape(t["name"])}</h3>'
+            cards.append(f'<div class="theme"><span class="n">{n}</span><div><h3>{escape(t["name"])}</h3>'
                          f'<p>{escape(t.get("explanation", ""))}</p>'
-                         + (f'<div class="refs">{refs}</div>' if refs else "") + "</div>")
+                         + (f'<div class="refs">{refs}</div>' if refs else "") + "</div></div>")
         main.append(f'<div class="themes" id="flow">{"".join(cards)}</div>')
 
     if github or rest:
