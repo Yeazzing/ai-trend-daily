@@ -1,4 +1,5 @@
 """Vendor announcements and library releases from RSS and Atom feeds."""
+import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -59,20 +60,30 @@ def parse_feed(xml_text, source, since):
     return items[:PER_SOURCE]
 
 
+def post_text(page):
+    """The readable part of a post page: its article or main block, not the site navigation."""
+    for tag in ("article", "main"):
+        block = re.search(r"<%s\b.*?</%s>" % (tag, tag), page, re.S | re.I)
+        if block and len(strip_html(block.group(0))) > 200:
+            return strip_html(block.group(0))
+    meta = re.search(r'<meta[^>]+(?:name|property)="(?:og:)?description"[^>]+content="([^"]*)"', page, re.I)
+    return strip_html(meta.group(1)) if meta else ""
+
+
 def fetch_news(sources, since, get=get_text):
-    """All in-window items, plus the names of sources that could not be read."""
+    """All in-window items, plus the sources that could not be read (name and a page to visit)."""
     items, failed = [], []
     for src in sources:
         try:
             found = parse_feed(get(src["url"]), src["name"], since)
         except Exception:
-            failed.append(src["name"])
+            failed.append({"name": src["name"], "url": src.get("site") or src["url"]})
             continue
         for item in found:
             if not item["summary"]:
                 # Some feeds carry titles only. Read the post itself so there is something to summarize.
                 try:
-                    item["summary"] = strip_html(get(item["url"]))[:SUMMARY_CHARS]
+                    item["summary"] = post_text(get(item["url"]))[:SUMMARY_CHARS]
                 except Exception:
                     pass
         items += found

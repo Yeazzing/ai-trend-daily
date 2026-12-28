@@ -1,12 +1,12 @@
 [
-  {"name": "OpenAI News", "url": "https://openai.com/news/rss.xml"},
-  {"name": "Google AI Blog", "url": "https://blog.google/technology/ai/rss/"},
-  {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml"},
-  {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml"},
-  {"name": "openai-python 릴리스", "url": "https://github.com/openai/openai-python/releases.atom"},
-  {"name": "anthropic-sdk-python 릴리스", "url": "https://github.com/anthropics/anthropic-sdk-python/releases.atom"},
-  {"name": "transformers 릴리스", "url": "https://github.com/huggingface/transformers/releases.atom"},
-  {"name": "vLLM 릴리스", "url": "https://github.com/vllm-project/vllm/releases.atom"},
-  {"name": "Ollama 릴리스", "url": "https://github.com/ollama/ollama/releases.atom"},
-  {"name": "LangChain 릴리스", "url": "https://github.com/langchain-ai/langchain/releases.atom"}
+  {"name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "site": "https://openai.com/news/"},
+  {"name": "Google AI Blog", "url": "https://blog.google/technology/ai/rss/", "site": "https://blog.google/technology/ai/"},
+  {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "site": "https://deepmind.google/blog/"},
+  {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "site": "https://huggingface.co/blog"},
+  {"name": "openai-python 릴리스", "url": "https://github.com/openai/openai-python/releases.atom", "site": "https://github.com/openai/openai-python/releases"},
+  {"name": "anthropic-sdk-python 릴리스", "url": "https://github.com/anthropics/anthropic-sdk-python/releases.atom", "site": "https://github.com/anthropics/anthropic-sdk-python/releases"},
+  {"name": "transformers 릴리스", "url": "https://github.com/huggingface/transformers/releases.atom", "site": "https://github.com/huggingface/transformers/releases"},
+  {"name": "vLLM 릴리스", "url": "https://github.com/vllm-project/vllm/releases.atom", "site": "https://github.com/vllm-project/vllm/releases"},
+  {"name": "Ollama 릴리스", "url": "https://github.com/ollama/ollama/releases.atom", "site": "https://github.com/ollama/ollama/releases"},
+  {"name": "LangChain 릴리스", "url": "https://github.com/langchain-ai/langchain/releases.atom", "site": "https://github.com/langchain-ai/langchain/releases"}
 ]

@@ -23,7 +23,7 @@ def collect(now):
     try:
         found_papers = papers.fetch_papers()
     except Exception:
-        found_papers, failed = [], ["Hugging Face 논문"]
+        found_papers, failed = [], [{"name": "Hugging Face 논문", "url": "https://huggingface.co/papers"}]
     with open(SOURCES_PATH, encoding="utf-8") as f:
         sources = json.load(f)
     news, failed_feeds = feeds.fetch_news(sources, now - timedelta(days=NEWS_WINDOW_DAYS))

@@ -147,8 +147,10 @@ def render_report(report, all_dates):
         parts.append("<h2>기업 발표·릴리스</h2>" + "".join(_news(n) for n in report["news"]))
 
     if report.get("failed_sources"):
-        names = ", ".join(escape(s) for s in report["failed_sources"])
-        parts.append(f'<p class="note">오늘 읽지 못한 출처: {names}</p>')
+        # Older reports stored plain names; newer ones carry a page to check by hand.
+        names = ", ".join(_link(s["url"], s["name"]) if isinstance(s, dict) else escape(s)
+                          for s in report["failed_sources"])
+        parts.append(f'<p class="note">오늘 읽지 못한 출처: {names} (직접 확인해 보세요)</p>')
 
     archive = "".join(f'<li><a href="{x}.html">{x}</a></li>' for x in reversed(dates) if x != d)
     if archive:

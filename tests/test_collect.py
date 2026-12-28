@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 
 from trend import feeds, github, papers
-from trend.http import strip_html
+from trend.http import decode_body, strip_html
 
 FIX = os.path.join(os.path.dirname(__file__), "fixtures")
 SINCE = datetime(2026, 12, 25, tzinfo=timezone.utc)
@@ -13,6 +13,25 @@ SINCE = datetime(2026, 12, 25, tzinfo=timezone.utc)
 def fixture(name):
     with open(os.path.join(FIX, name), encoding="utf-8") as f:
         return f.read()
+
+
+class DecodeBodyTest(unittest.TestCase):
+    TEXT = "<rss>한글 feed</rss>"
+
+    def test_plain(self):
+        self.assertEqual(decode_body(self.TEXT.encode(), None), self.TEXT)
+
+    def test_gzip_when_declared(self):
+        import gzip
+        self.assertEqual(decode_body(gzip.compress(self.TEXT.encode()), "gzip"), self.TEXT)
+
+    def test_gzip_sent_without_a_header(self):
+        import gzip
+        self.assertEqual(decode_body(gzip.compress(self.TEXT.encode()), None), self.TEXT)
+
+    def test_deflate(self):
+        import zlib
+        self.assertEqual(decode_body(zlib.compress(self.TEXT.encode()), "deflate"), self.TEXT)
 
 
 class StripHtmlTest(unittest.TestCase):
@@ -89,18 +108,26 @@ class FeedsTest(unittest.TestCase):
     def test_broken_source_is_reported_and_others_continue(self):
         pages = {"good": fixture("atom.xml"), "bad": "<rss><channel>"}
         items, failed = feeds.fetch_news(
-            [{"name": "Bad", "url": "bad"}, {"name": "Good", "url": "good"}], SINCE,
+            [{"name": "Bad", "url": "bad", "site": "https://bad.example/blog"},
+             {"name": "Good", "url": "good"}], SINCE,
             get=lambda url: pages[url])
-        self.assertEqual(failed, ["Bad"])
+        self.assertEqual(failed, [{"name": "Bad", "url": "https://bad.example/blog"}])
         self.assertEqual(len(items), 1)
 
     def test_empty_summary_is_filled_from_the_post(self):
         pages = {"feed": fixture("rss.xml"),
-                 "https://example.com/empty": "<html><body><p>Full post text.</p></body></html>"}
+                 "https://example.com/empty": "<html><body><nav>Menu Products</nav><main>"
+                                              + "Full post text. " * 20 + "</main></body></html>"}
         items, failed = feeds.fetch_news([{"name": "Example", "url": "feed"}], SINCE,
                                          get=lambda url: pages[url])
         self.assertEqual(failed, [])
-        self.assertEqual(items[1]["summary"], "Full post text.")
+        self.assertTrue(items[1]["summary"].startswith("Full post text. Full post text."))
+        self.assertNotIn("Menu", items[1]["summary"])
+
+    def test_post_text_falls_back_to_description_then_nothing(self):
+        page = '<html><head><meta property="og:description" content="Short &amp; clear."></head><body><nav>Menu</nav></body></html>'
+        self.assertEqual(feeds.post_text(page), "Short & clear.")
+        self.assertEqual(feeds.post_text("<html><body><nav>Menu only</nav></body></html>"), "")
 
 
 if __name__ == "__main__":

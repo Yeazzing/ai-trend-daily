@@ -222,6 +222,12 @@ class RenderTest(unittest.TestCase):
         self.assertNotIn("<b>소개</b>", page)
         self.assertIn("Bad &lt;Feed&gt;", page)
 
+    def test_failed_source_links_to_its_page(self):
+        r = self.report()
+        r["failed_sources"] = [{"name": "Google DeepMind", "url": "https://deepmind.google/blog/"}]
+        page = render.render_report(r, ["2026-12-28"])
+        self.assertIn('<a href="https://deepmind.google/blog/">Google DeepMind</a>', page)
+
     def test_every_item_links_to_its_source(self):
         page = render.render_report(self.report(), ["2026-12-28"])
         for url in ("https://github.com/o/r1", "https://github.com/o/r2",
