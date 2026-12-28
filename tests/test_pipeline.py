@@ -70,6 +70,12 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(once, twice)
         self.assertEqual(self.history["repos"]["a/b"], {"date": "2026-12-28"})
 
+    def test_rerun_forgets_items_only_the_earlier_run_picked(self):
+        history.record(self.history, {"github": [repo("a/b"), repo("c/d")], "papers": [paper("p1")]}, TODAY)
+        history.record(self.history, {"github": [repo("a/b")], "papers": [paper("p2")]}, TODAY)
+        self.assertEqual(sorted(self.history["repos"]), ["a/b"])
+        self.assertEqual(sorted(self.history["papers"]), ["p-old", "p2"])
+
     def test_load_missing_file_and_round_trip(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "history.json")

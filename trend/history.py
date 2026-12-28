@@ -54,8 +54,11 @@ def filter_candidates(collected, history, today):
 
 
 def record(history, report, today):
-    """Note the items a report published. Recording the same day again changes nothing."""
+    """Note the items a report published. A rerun on the same day replaces that day's entries."""
     stamp = {"date": today.isoformat()}
+    for kind in ("repos", "papers", "news"):
+        # Drop what an earlier run today recorded, so items it picked but this run did not are forgotten.
+        history[kind] = {k: v for k, v in history[kind].items() if v != stamp}
     for r in report.get("github", []):
         history["repos"][r["repo"]] = dict(stamp)
     for p in report.get("papers", []):
