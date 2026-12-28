@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Releases</title>
+<entry><title>v1.2.0</title><link rel="alternate" type="text/html" href="https://example.com/releases/v1.2.0"/><updated>2026-12-27T08:00:00Z</updated><content type="html">&lt;p&gt;Adds streaming.&lt;/p&gt;</content></entry>
+<entry><title>v1.1.0</title><link rel="alternate" type="text/html" href="https://example.com/releases/v1.1.0"/><updated>2026-11-01T08:00:00Z</updated><content type="html">old</content></entry>
+</feed>

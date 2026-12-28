@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<rss version="2.0"><channel><title>Example</title>
+<item><title>New model &amp; API</title><link>https://example.com/new</link><pubDate>Sun, 27 Dec 2026 10:00:00 GMT</pubDate><description>&lt;p&gt;A new model is out.&lt;/p&gt;</description></item>
+<item><title>No summary post</title><link>https://example.com/empty</link><pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate><description></description></item>
+<item><title>Old post</title><link>https://example.com/old</link><pubDate>Tue, 01 Dec 2026 10:00:00 GMT</pubDate><description>old</description></item>
+<item><title>Undated post</title><link>https://example.com/undated</link><description>no date</description></item>
+</channel></rss>
