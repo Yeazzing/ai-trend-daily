@@ -1,6 +1,6 @@
 # AI 트렌드 데일리
 
-GitHub 트렌딩 리포와 최근 AI 기술 동향을 매일 오전 9시(KST)에 자동으로 모아 한국어로 요약하고, 웹사이트에 올립니다.
+GitHub 트렌딩 리포와 최근 AI 기술 동향을 평일 오전 8시(KST)에 자동으로 모아 한국어로 요약하고, 웹사이트에 올립니다.
 
 사이트: https://yeazzing.github.io/ai-trend-daily/
 
@@ -19,7 +19,7 @@ GitHub 트렌딩 리포와 최근 AI 기술 동향을 매일 오전 9시(KST)에
 ## 어떻게 돌아가나요
 
 ```
-매일 00:00 UTC  GitHub Actions (.github/workflows/daily.yml)
+평일 08:00 KST  GitHub Actions (.github/workflows/daily.yml)
   1. 수집       trend/github.py, trend/papers.py, trend/feeds.py
   2. 중복 제외   trend/history.py   (data/history.json)
   3. 요약       trend/summarize.py (OpenAI API)
@@ -57,4 +57,4 @@ python -m trend.run site --out _site    # 사이트 생성 후 _site/index.html 
 
 ## 비용
 
-하루 한 번 OpenAI API를 호출합니다. `gpt-6-luna` 기준 1회 약 0.004달러, 한 달 약 0.12달러입니다(2026년 12월 측정).
+평일 하루 한 번 OpenAI API를 호출합니다. `gpt-6-luna` 기준 1회 약 0.004달러, 한 달 약 0.12달러입니다(2026년 12월 측정).

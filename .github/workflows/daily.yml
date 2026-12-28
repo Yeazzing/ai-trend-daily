@@ -2,7 +2,8 @@ name: Daily report
 
 on:
   schedule:
-    - cron: "0 0 * * *" # 00:00 UTC = 09:00 KST
+    # 23:00 UTC Sunday to Thursday = 08:00 KST Monday to Friday. No runs on weekends.
+    - cron: "0 23 * * 0-4"
   workflow_dispatch:
   push:
     branches: [main]
