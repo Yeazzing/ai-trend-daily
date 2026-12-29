@@ -1,0 +1,246 @@
+{
+ "date": "2026-12-29",
+ "model": "gpt-6-luna",
+ "headline": "오늘은 모바일 앱을 조작하는 에이전트와 음성으로 로봇 작업을 바꾸는 벤치마크가 주목받았습니다.",
+ "themes": [
+  {
+   "name": "모바일 에이전트 작업 전환",
+   "explanation": "Lusor는 실제 iPhone·Android 앱을 CLI·MCP·SDK로 조작하며, 정해진 절차와 에이전트 제어를 함께 씁니다. Speak, Plan, Switch는 이전 행동으로 남은 상태를 초기화하지 않고 음성 지시에 따라 작업을 바꾸는 벤치마크를 제시합니다.",
+   "refs": [
+    {
+     "label": "lusor-ai/lusor",
+     "url": "https://github.com/lusor-ai/lusor"
+    },
+    {
+     "label": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+     "url": "https://huggingface.co/papers/2612.37610"
+    }
+   ]
+  },
+  {
+   "name": "에이전트 하네스 개선",
+   "explanation": "RSI-Galaxy는 프롬프트·계획·도구·메모리·압축 모듈을 과제별로 조정하는 자기개선 절차를 제시합니다. Decepticon은 LangGraph 기반 레드팀 CLI를 운영하며, 복잡한 에이전트 실행 환경을 살펴볼 때 참고할 만합니다.",
+   "refs": [
+    {
+     "label": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+     "url": "https://huggingface.co/papers/2612.41368"
+    },
+    {
+     "label": "BitterSecurity/Decepticon",
+     "url": "https://github.com/BitterSecurity/Decepticon"
+    }
+   ]
+  },
+  {
+   "name": "GPU 실행 재현성",
+   "explanation": "NumericBridge는 GPU와 NPU에서 추론·미세조정·강화학습 결과가 달라지는 원인을 찾고 수정하는 과정을 다룹니다. NVIDIA Warp는 CPU·GPU에서 실행되는 미분 가능한 시뮬레이션 커널을 다뤄, 하드웨어에 따른 실행 차이를 살필 때 연결해 볼 수 있습니다.",
+   "refs": [
+    {
+     "label": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+     "url": "https://huggingface.co/papers/2612.41334"
+    },
+    {
+     "label": "NVIDIA/warp",
+     "url": "https://github.com/NVIDIA/warp"
+    }
+   ]
+  }
+ ],
+ "github": [
+  {
+   "repo": "lusor-ai/lusor",
+   "url": "https://github.com/lusor-ai/lusor",
+   "language": "TypeScript",
+   "stars": "2,739",
+   "stars_gained": "920",
+   "created_at": "2026-10-01",
+   "release_date": "2026-12-29",
+   "commits_last_7d": "100+",
+   "headline": "실제 iPhone·Android 앱을 에이전트나 코드에서 조작하는 도구입니다.",
+   "body": "오늘 공개된 릴리스에는 Google Maps 경로 안내 스킬이 추가됐습니다. 실제 앱의 화면이 바뀌는 상황을 테스트하거나, 알려진 흐름은 스크립트로 돌리고 예외 상황은 에이전트에 맡기는 실험에 쓸 만합니다.",
+   "tech": [
+    "MCP",
+    "phone.* 스크립트",
+    "Android ADB",
+    "iOS WebDriverAgent",
+    "Playwright CDP"
+   ]
+  },
+  {
+   "repo": "Thysrael/Horizon",
+   "url": "https://github.com/Thysrael/Horizon",
+   "language": "Python",
+   "stars": "22,886",
+   "stars_gained": "1,853",
+   "created_at": "2026-02-20",
+   "release_date": "2026-12-28",
+   "commits_last_7d": "100+",
+   "headline": "관심 주제의 여러 소스를 모아 AI 일일 브리핑을 만들어 줍니다.",
+   "body": "어제 릴리스에서 Bluesky와 GitHub Trending 수집, WeCom 전달이 추가됐습니다. 연구 주제별 소식을 모아 매일 확인하거나, 새 소스와 전달 채널을 붙이는 뉴스 수집 파이프라인의 출발점으로 써볼 수 있습니다.",
+   "tech": [
+    "LLM 뉴스 요약",
+    "MCP 연동",
+    "GitHub Trending 수집",
+    "Bluesky 검색",
+    "WeCom 전달"
+   ]
+  },
+  {
+   "repo": "yushui2022/Moltskin-Browser",
+   "url": "https://github.com/yushui2022/Moltskin-Browser",
+   "language": "Python",
+   "stars": "1,808",
+   "stars_gained": "532",
+   "created_at": "2026-10-25",
+   "release_date": "2026-12-27",
+   "commits_last_7d": "100+",
+   "headline": "브라우저 프로필과 프록시를 분리해 에이전트 작업을 나눠 줍니다.",
+   "body": "이틀 전 릴리스에는 세 운영체제의 Chromium 커널 업데이트와 프록시 연결 설정이 담겼습니다. 여러 로그인 상태를 분리해 웹 자동화를 시험하거나, 브라우저 프로필별로 에이전트 동작을 비교할 때 살펴볼 만합니다.",
+   "tech": [
+    "패치된 Chromium 159",
+    "MCP 서버",
+    "격리 브라우저 프로필",
+    "프록시 체이닝",
+    "Playwright"
+   ]
+  },
+  {
+   "repo": "0x0funky/agent-sprite-forge",
+   "url": "https://github.com/0x0funky/agent-sprite-forge",
+   "language": "Python",
+   "stars": "11,249",
+   "stars_gained": "1,492",
+   "created_at": "2026-04-23",
+   "release_date": "2026-12-28",
+   "commits_last_7d": 24,
+   "headline": "요청한 캐릭터와 동작을 픽셀 아트로 만들고 브라우저 게임까지 엮어 줍니다.",
+   "body": "어제 나온 릴리스는 스프라이트 시트의 프레임 순서처럼 작업을 막거나 잘못된 결과를 내던 부분을 고쳤습니다. 게임 에이전트가 만든 캐릭터 애니메이션을 빠르게 확인하거나, 코드 에이전트별 이미지 생성 흐름을 비교할 때 써볼 수 있습니다.",
+   "tech": [
+    "Claude Code·Codex 스킬",
+    "픽셀 아트 스프라이트",
+    "스프라이트 시트 애니메이션",
+    "브라우저 게임"
+   ]
+  },
+  {
+   "repo": "BitterSecurity/Decepticon",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "language": "Python",
+   "stars": "28,583",
+   "stars_gained": "1,546",
+   "created_at": "2025-06-06",
+   "release_date": "2026-10-28",
+   "commits_last_7d": "100+",
+   "headline": "CLI와 LangGraph 기반으로 레드팀 보안 점검을 자동화합니다.",
+   "body": "지난 7일 커밋이 100건을 넘어 코드가 활발히 움직이고 있습니다. 실험용 침투 테스트 파이프라인을 만들 때 참고할 만하지만, 공개 설치판은 Python CLI와 Docker Compose 스택이며 Rust·Quantum 전환은 아직 진행 중입니다.",
+   "tech": [
+    "LangGraph",
+    "Docker Compose",
+    "터미널 CLI",
+    "레드팀 에이전트"
+   ]
+  }
+ ],
+ "github_rest": [
+  {
+   "repo": "thisnick/agent-wechat",
+   "url": "https://github.com/thisnick/agent-wechat",
+   "ai_related": true,
+   "one_line": "WeChat 클라이언트와 에이전트 연동 도구"
+  },
+  {
+   "repo": "NVIDIA/warp",
+   "url": "https://github.com/NVIDIA/warp",
+   "ai_related": true,
+   "one_line": "GPU 시뮬레이션과 미분 계산 도구"
+  },
+  {
+   "repo": "google/or-tools",
+   "url": "https://github.com/google/or-tools",
+   "ai_related": false,
+   "one_line": "조합 최적화와 제약 해결 라이브러리"
+  },
+  {
+   "repo": "Panniantong/Agent-Reach",
+   "url": "https://github.com/Panniantong/Agent-Reach",
+   "ai_related": true,
+   "one_line": "여러 웹·커뮤니티를 검색하는 에이전트 도구"
+  },
+  {
+   "repo": "opendatalab/MinerU",
+   "url": "https://github.com/opendatalab/MinerU",
+   "ai_related": true,
+   "one_line": "PDF·오피스 문서를 구조화하는 파서"
+  },
+  {
+   "repo": "sergebulaev/linkedin-skills",
+   "url": "https://github.com/sergebulaev/linkedin-skills",
+   "ai_related": true,
+   "one_line": "LinkedIn 글쓰기 스킬 모음"
+  }
+ ],
+ "papers": [
+  {
+   "paper_id": "2612.41368",
+   "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+   "url": "https://huggingface.co/papers/2612.41368",
+   "arxiv": "https://arxiv.org/abs/2612.41368",
+   "published": "2026-12-24",
+   "upvotes": 34,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41368.png",
+   "org": "Kling-Keye",
+   "headline": "과제마다 에이전트 실행 구성을 조정하는 자기개선 프레임워크를 제안합니다.",
+   "body": "RSI-Galaxy는 프롬프트, 계획, 도구, 메모리, 문맥 압축을 고정된 하나의 방식으로 쓰지 않고 과제에 맞춰 조정합니다. 긴 도구 사용 작업을 연구할 때 실행 구성을 어떤 단위로 바꿔 볼지 살펴볼 수 있습니다."
+  },
+  {
+   "paper_id": "2612.37610",
+   "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+   "url": "https://huggingface.co/papers/2612.37610",
+   "arxiv": "https://arxiv.org/abs/2612.37610",
+   "published": "2026-12-23",
+   "upvotes": 30,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.37610.png",
+   "org": "Tsinghua-IVG",
+   "headline": "음성 지시로 작업을 바꾸는 로봇의 평가 벤치마크와 하네스를 소개합니다.",
+   "body": "Talk2Switch는 기존 상태를 초기화하지 않은 채 목표를 바꾸는 상황과 음성 상호작용을 함께 다룹니다. 지시를 따랐는지뿐 아니라 실행 제약까지 지켰는지 평가해, 실제 대화 중 바뀌는 목표를 로봇이 처리하는지 확인할 수 있습니다."
+  },
+  {
+   "paper_id": "2612.39241",
+   "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+   "url": "https://huggingface.co/papers/2612.39241",
+   "arxiv": "https://arxiv.org/abs/2612.39241",
+   "published": "2026-12-23",
+   "upvotes": 16,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.39241.png",
+   "org": "University of Illinois at Urbana-Champaign",
+   "headline": "정책 위반을 알리는 데 그치지 않고 다음 행동을 안내하는 방법을 제안합니다.",
+   "body": "SteerGen은 여러 도구 호출에 걸친 행동 순서와 관계를 WO-TDL 규칙으로 표현합니다. 잘못된 행동을 거절한 뒤에도 고칠 방향을 알려 주므로, 정책을 지키면서 작업을 끝내는 에이전트를 설계할 때 참고할 만합니다."
+  },
+  {
+   "paper_id": "2612.41334",
+   "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+   "url": "https://huggingface.co/papers/2612.41334",
+   "arxiv": "https://arxiv.org/abs/2612.41334",
+   "published": "2026-12-24",
+   "upvotes": 15,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41334.png",
+   "org": "FreedomAI",
+   "headline": "GPU와 NPU 실행 결과의 수치 차이를 찾아 고치는 프레임워크를 소개합니다.",
+   "body": "NumericBridge는 추론, 지도 미세조정, 강화학습에서 생기는 차이를 진단하고 수정 사항을 확인하는 과정을 자동화합니다. 하드웨어를 바꾼 뒤 결과가 달라졌을 때 원인을 재현하고 좁혀 가는 데 도움이 됩니다."
+  },
+  {
+   "paper_id": "2612.37545",
+   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+   "url": "https://huggingface.co/papers/2612.37545",
+   "arxiv": "https://arxiv.org/abs/2612.37545",
+   "published": "2026-12-22",
+   "upvotes": 14,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.37545.png",
+   "org": "Rhine-AI",
+   "headline": "제한된 연산 자원으로 학습한 10억 파라미터 추론 확산 언어 모델을 소개합니다.",
+   "body": "Basil 1B는 블록 단위 확산 구조로 수학·코드·과학 추론을 학습했으며, 처음부터 학습하는 데 약 890억 토큰과 H200 GPU 1,500시간을 사용했습니다. 확산 언어 모델의 학습 구성과 자원 사용을 비교하려는 연구자에게 구체적인 기준점이 됩니다."
+  }
+ ],
+ "news": [],
+ "failed_sources": []
+}
