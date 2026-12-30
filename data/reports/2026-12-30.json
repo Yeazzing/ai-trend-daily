@@ -1,0 +1,253 @@
+{
+ "date": "2026-12-30",
+ "model": "gpt-6-luna",
+ "headline": "오늘은 React 코드로 영상·3D를 만드는 raea와 실시간 음성 에이전트 연구가 주목받았습니다.",
+ "themes": [
+  {
+   "name": "실시간 음성 에이전트",
+   "explanation": "LLaDA3.0-Live는 대화 중 끼어들기와 멈춤을 처리하면서, 검색이나 컴퓨터 사용을 백그라운드에서 맡기는 음성 모델을 제안합니다. Chronicle은 실시간 음성과 비동기 에이전트의 조합을 평가하는 벤치마크를 함께 다룹니다.",
+   "refs": [
+    {
+     "label": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+     "url": "https://huggingface.co/papers/2612.44721"
+    },
+    {
+     "label": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+     "url": "https://huggingface.co/papers/2612.41890"
+    }
+   ]
+  },
+  {
+   "name": "에이전트 평가 신뢰성",
+   "explanation": "Ruler-SI는 평가 결과의 흔들림을 살펴 개선 후보마다 필요한 검증량을 조절합니다. C2A-Kernel-Bench는 코딩 에이전트가 CUDA 커널을 Ascend로 옮길 때 정확도와 속도를 함께 확인하는 과제를 제시합니다.",
+   "refs": [
+    {
+     "label": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+     "url": "https://huggingface.co/papers/2612.43788"
+    },
+    {
+     "label": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+     "url": "https://huggingface.co/papers/2612.44332"
+    }
+   ]
+  },
+  {
+   "name": "생성 결과의 반복 편집",
+   "explanation": "raea는 에이전트가 작성한 React·TypeScript 코드로 영상과 3D 장면을 만들고, 타임라인에서 사람이 직접 손볼 수 있게 합니다. TerraWeld는 여러 생성 이미지에서 장면의 구조와 질감을 유지하는 3D 재구성 방식을 다룹니다.",
+   "refs": [
+    {
+     "label": "shinyobjectz/raea",
+     "url": "https://github.com/shinyobjectz/raea"
+    },
+    {
+     "label": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+     "url": "https://huggingface.co/papers/2612.42213"
+    }
+   ]
+  }
+ ],
+ "github": [
+  {
+   "repo": "shinyobjectz/raea",
+   "url": "https://github.com/shinyobjectz/raea",
+   "language": "TypeScript",
+   "stars": "8,013",
+   "stars_gained": "295",
+   "created_at": "2026-10-18",
+   "release_date": "2026-12-29",
+   "commits_last_7d": 63,
+   "headline": "에이전트가 작성한 React 코드로 영상과 3D 장면을 GPU에서 렌더링해 줍니다.",
+   "body": "12월 29일 2.0.0-rc1 후보 버전이 나왔고, 지난 7일 동안 63건의 커밋이 이어졌습니다. 버전이 아직 불안정하다고 밝힌 만큼, 연구실에서는 생성 모델이나 에이전트가 만든 장면을 빠르게 시각화하고 직접 편집하는 흐름을 시험할 때 어울립니다.",
+   "tech": [
+    "React·TypeScript 장면 코드",
+    "Bevy 렌더링",
+    "wgpu GPU 렌더링",
+    "에이전트 채팅 편집"
+   ]
+  },
+  {
+   "repo": "infiniflow/ragflow",
+   "url": "https://github.com/infiniflow/ragflow",
+   "language": "Go",
+   "stars": "96,761",
+   "stars_gained": "280",
+   "created_at": "2023-12-12",
+   "release_date": "2025-12-01",
+   "commits_last_7d": "100+",
+   "headline": "문서에서 지식을 뽑아 검색과 에이전트 작업에 쓰는 RAG 엔진입니다.",
+   "body": "지난 7일 동안 100건이 넘는 커밋이 이어져 활발히 손보고 있습니다. 문서 묶음을 위키나 그래프 같은 형태로 정리하고 검색에 연결해야 하는 연구 프로젝트에서 써볼 만합니다.",
+   "tech": [
+    "RAG 검색",
+    "에이전트 템플릿",
+    "지식 컴파일",
+    "문서 청킹"
+   ]
+  },
+  {
+   "repo": "pbakaus/impeccable",
+   "url": "https://github.com/pbakaus/impeccable",
+   "language": "Rust",
+   "stars": "133,146",
+   "stars_gained": "561",
+   "created_at": "2025-11-16",
+   "release_date": "2026-12-29",
+   "commits_last_7d": "100+",
+   "headline": "코딩 에이전트가 만든 화면의 디자인과 접근성을 점검하는 스킬입니다.",
+   "body": "12월 29일 엔진 바이너리 릴리스가 나왔고, 지난 7일 동안 100건이 넘는 커밋이 있었습니다. 디자인 지시가 모호해 결과가 비슷비슷해질 때, critique와 audit을 이용해 고칠 부분을 구체적으로 추리는 데 쓸 수 있습니다.",
+   "tech": [
+    "에이전트 스킬",
+    "critique 디자인 검토",
+    "audit 접근성 검사",
+    "결정론적 규칙 검사"
+   ]
+  },
+  {
+   "repo": "NousResearch/hermes-agent",
+   "url": "https://github.com/NousResearch/hermes-agent",
+   "language": "Python",
+   "stars": "277,593",
+   "stars_gained": "390",
+   "created_at": "2025-07-22",
+   "release_date": "2026-12-29",
+   "commits_last_7d": "100+",
+   "headline": "기억과 재사용 스킬을 쌓아 여러 채널에서 이어 쓰는 에이전트입니다.",
+   "body": "12월 29일 canary 릴리스가 나왔고, 지난 7일 동안 100건이 넘는 커밋이 이어졌습니다. 여러 모델 제공자를 바꿔 가며 실험하거나, 복잡한 작업을 하위 에이전트에 나누고 대화 기록을 다시 찾아야 할 때 살펴볼 만합니다.",
+   "tech": [
+    "다중 모델 제공자",
+    "FTS5 대화 검색",
+    "스킬 자동 생성·개선",
+    "하위 에이전트 병렬 실행",
+    "메신저 게이트웨이"
+   ]
+  },
+  {
+   "repo": "mattpocock/skills",
+   "url": "https://github.com/mattpocock/skills",
+   "language": "Shell",
+   "stars": "361,017",
+   "stars_gained": "1,134",
+   "created_at": "2026-02-03",
+   "release_date": "2026-10-29",
+   "commits_last_7d": 8,
+   "headline": "개발 작업에 맞춘 작은 스킬을 골라 코딩 에이전트에 붙입니다.",
+   "body": "특정 버전이나 최근 작업량을 근거로 들 만한 변화는 두드러지지 않습니다. 프로젝트마다 필요한 스킬만 골라 넣고 내용을 직접 고칠 수 있어, 에이전트의 개발 절차를 가볍게 실험할 때 편리합니다.",
+   "tech": [
+    "SKILL.md",
+    "에이전트 플러그인",
+    "편집 가능한 스킬 파일",
+    "여러 코딩 에이전트 지원"
+   ]
+  }
+ ],
+ "github_rest": [
+  {
+   "repo": "0x0funky/agent-sprite-forge",
+   "url": "https://github.com/0x0funky/agent-sprite-forge",
+   "ai_related": true,
+   "one_line": "에이전트 스킬로 2D 게임 아트를 만드는 도구"
+  },
+  {
+   "repo": "BitterSecurity/Decepticon",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "ai_related": true,
+   "one_line": "레드팀 보안 점검을 자동화하는 에이전트"
+  },
+  {
+   "repo": "Thysrael/Horizon",
+   "url": "https://github.com/Thysrael/Horizon",
+   "ai_related": true,
+   "one_line": "AI로 개인 뉴스 브리핑을 만드는 도구"
+  },
+  {
+   "repo": "thisnick/agent-wechat",
+   "url": "https://github.com/thisnick/agent-wechat",
+   "ai_related": true,
+   "one_line": "에이전트와 CLI에서 쓰는 WeChat 클라이언트"
+  },
+  {
+   "repo": "Panniantong/Agent-Reach",
+   "url": "https://github.com/Panniantong/Agent-Reach",
+   "ai_related": true,
+   "one_line": "여러 웹 플랫폼을 검색하는 에이전트 도구"
+  },
+  {
+   "repo": "HeyPuter/everything",
+   "url": "https://github.com/HeyPuter/everything",
+   "ai_related": false,
+   "one_line": "오피스와 창작 소프트웨어 대체 앱 모음"
+  }
+ ],
+ "papers": [
+  {
+   "paper_id": "2612.44721",
+   "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+   "url": "https://huggingface.co/papers/2612.44721",
+   "arxiv": "https://arxiv.org/abs/2612.44721",
+   "published": "2026-12-28",
+   "upvotes": 66,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.44721.png",
+   "org": "inclusionAI",
+   "headline": "실시간 대화와 백그라운드 작업 위임을 한 모델에서 다루는 음성 모델을 제안합니다.",
+   "body": "LLaDA3.0-Live는 듣기와 말하기를 번갈아 처리하는 대신, 멈춤·맞장구·끼어들기를 고려해 음성과 생성을 하나의 시간 흐름으로 맞춥니다. 검색이나 컴퓨터 사용은 대화와 분리해 진행하므로, 음성 에이전트에서 응답성과 복잡한 작업 처리를 함께 연구할 때 참고할 만합니다."
+  },
+  {
+   "paper_id": "2612.41976",
+   "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+   "url": "https://huggingface.co/papers/2612.41976",
+   "arxiv": "https://arxiv.org/abs/2612.41976",
+   "published": "2026-12-25",
+   "upvotes": 23,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41976.png",
+   "org": "Massachusetts Institute of Technology",
+   "headline": "빠른 소형 실행 모델과 강한 감독 모델을 조합한 컴퓨터 사용 에이전트를 제안합니다.",
+   "body": "SpeedCUA에서는 4B 실행 모델이 화면 조작을 맡고, 27B 감독 모델이 계획과 오류 수정을 돕거나 어려운 작업을 넘겨받습니다. 큰 모델의 답을 기다리는 동안 작업이 멈추는 구조와 달리, 실시간 GUI 에이전트의 협업 방식을 실험할 수 있습니다."
+  },
+  {
+   "paper_id": "2612.43788",
+   "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+   "url": "https://huggingface.co/papers/2612.43788",
+   "arxiv": "https://arxiv.org/abs/2612.43788",
+   "published": "2026-12-27",
+   "upvotes": 12,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.43788.png",
+   "org": null,
+   "headline": "평가 잡음을 반영해 에이전트 개선 후보의 검증량을 조절하는 방법을 제안합니다.",
+   "body": "고정된 평가 기준이나 예산을 쓰는 대신, 관찰된 점수 차이와 평가 잡음에 맞춰 검증을 더 하거나 유망하지 않은 후보를 일찍 멈춥니다. 에이전트의 자기개선 실험에서 작은 점수 변화가 실제 개선인지 판단하는 부담을 줄이는 데 의미가 있습니다."
+  },
+  {
+   "paper_id": "2612.42665",
+   "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
+   "url": "https://huggingface.co/papers/2612.42665",
+   "arxiv": "https://arxiv.org/abs/2612.42665",
+   "published": "2026-12-26",
+   "upvotes": 19,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.42665.png",
+   "org": "MMLab@NTU",
+   "headline": "개인 파일의 세부 내용을 필요할 때 다시 살펴보는 다중 수준 메모리 시스템을 제안합니다.",
+   "body": "검색에 유용한 요약만 저장하면 질문에 필요한 근거가 빠질 수 있다는 ‘세부 수준 간극’을 다룹니다. FileMem은 주장별로 관찰 내용이 근거가 되는지 확인하고, 부족하면 관련 원본 영역을 다시 살펴보므로 문서·이미지·오디오·비디오를 다루는 파일 어시스턴트 연구에 쓸 만합니다."
+  },
+  {
+   "paper_id": "2612.44332",
+   "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+   "url": "https://huggingface.co/papers/2612.44332",
+   "arxiv": "https://arxiv.org/abs/2612.44332",
+   "published": "2026-12-28",
+   "upvotes": 15,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.44332.png",
+   "org": null,
+   "headline": "CUDA 커널을 Ascend로 옮기는 작업에서 코딩 에이전트를 평가하는 벤치마크를 제안합니다.",
+   "body": "커널 이식 과정에서 반복되는 프로파일링과 최적화, 검증을 지속적인 개선 과제로 정의하고, 이식 시간·정확성·속도를 함께 측정합니다. 하드웨어 피드백을 바탕으로 에이전트가 최적화 전략을 고치는 능력을 살펴볼 수 있습니다."
+  }
+ ],
+ "news": [
+  {
+   "title": "6 ways to stick to your 2027 resolutions with Search",
+   "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+   "source": "Google AI Blog",
+   "published": "2026-12-28",
+   "headline": "Google이 Search 기능을 2027년 새해 목표를 돕는 활용 사례와 함께 소개했습니다.",
+   "body": "AI Mode와 Search Live, Personal Intelligence, Google Flights를 목표 달성 과정에 활용하는 방법을 다룹니다. 검색과 대화형 AI를 일상적인 계획에 연결하려는 개발자라면 각 기능이 어떤 사용 흐름에 놓이는지 살펴볼 만합니다."
+  }
+ ],
+ "failed_sources": []
+}

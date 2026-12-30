@@ -1,5 +1,8 @@
 {
  "news": {
+  "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/": {
+   "date": "2026-12-30"
+  },
   "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/": {
    "date": "2026-12-28"
   },
@@ -37,6 +40,21 @@
   },
   "2612.41456": {
    "date": "2026-12-28"
+  },
+  "2612.41976": {
+   "date": "2026-12-30"
+  },
+  "2612.42665": {
+   "date": "2026-12-30"
+  },
+  "2612.43788": {
+   "date": "2026-12-30"
+  },
+  "2612.44332": {
+   "date": "2026-12-30"
+  },
+  "2612.44721": {
+   "date": "2026-12-30"
   }
  },
  "repos": {
@@ -49,6 +67,9 @@
   "NVIDIA/warp": {
    "date": "2026-12-28"
   },
+  "NousResearch/hermes-agent": {
+   "date": "2026-12-30"
+  },
   "Panniantong/Agent-Reach": {
    "date": "2026-12-28"
   },
@@ -58,11 +79,23 @@
   "agegr/pi-web": {
    "date": "2026-12-28"
   },
+  "infiniflow/ragflow": {
+   "date": "2026-12-30"
+  },
   "lusor-ai/lusor": {
    "date": "2026-12-29"
   },
+  "mattpocock/skills": {
+   "date": "2026-12-30"
+  },
   "opendatalab/MinerU": {
    "date": "2026-12-28"
+  },
+  "pbakaus/impeccable": {
+   "date": "2026-12-30"
+  },
+  "shinyobjectz/raea": {
+   "date": "2026-12-30"
   },
   "yushui2022/Moltskin-Browser": {
    "date": "2026-12-29"
