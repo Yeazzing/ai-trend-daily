@@ -6,6 +6,9 @@
   "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/": {
    "date": "2026-12-28"
   },
+  "https://github.com/openai/openai-python/releases/tag/v3.77.0": {
+   "date": "2026-12-31"
+  },
   "https://github.com/vllm-project/vllm/releases/tag/v0.36.0": {
    "date": "2026-12-28"
   }
@@ -50,11 +53,26 @@
   "2612.43788": {
    "date": "2026-12-30"
   },
+  "2612.43893": {
+   "date": "2026-12-31"
+  },
+  "2612.44245": {
+   "date": "2026-12-31"
+  },
   "2612.44332": {
    "date": "2026-12-30"
   },
   "2612.44721": {
    "date": "2026-12-30"
+  },
+  "2612.45408": {
+   "date": "2026-12-31"
+  },
+  "2612.45409": {
+   "date": "2026-12-31"
+  },
+  "2612.46746": {
+   "date": "2026-12-31"
   }
  },
  "repos": {
@@ -70,6 +88,9 @@
   "NousResearch/hermes-agent": {
    "date": "2026-12-30"
   },
+  "OpenBMB/VoxCPM": {
+   "date": "2026-12-31"
+  },
   "Panniantong/Agent-Reach": {
    "date": "2026-12-28"
   },
@@ -78,6 +99,9 @@
   },
   "agegr/pi-web": {
    "date": "2026-12-28"
+  },
+  "firecrawl/firecrawl": {
+   "date": "2026-12-31"
   },
   "infiniflow/ragflow": {
    "date": "2026-12-30"
@@ -88,8 +112,11 @@
   "mattpocock/skills": {
    "date": "2026-12-30"
   },
+  "obra/superpowers": {
+   "date": "2026-12-31"
+  },
   "opendatalab/MinerU": {
-   "date": "2026-12-28"
+   "date": "2026-12-31"
   },
   "pbakaus/impeccable": {
    "date": "2026-12-30"
@@ -98,7 +125,7 @@
    "date": "2026-12-30"
   },
   "yushui2022/Moltskin-Browser": {
-   "date": "2026-12-29"
+   "date": "2026-12-31"
   }
  }
 }

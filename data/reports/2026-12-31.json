@@ -1,0 +1,294 @@
+{
+ "date": "2026-12-31",
+ "model": "gpt-6-luna",
+ "headline": "오늘은 에이전트용 문서·웹 검색 도구와 실시간 영상 생성 연구가 주목받았습니다.",
+ "themes": [
+  {
+   "name": "문서·웹 지식 연결",
+   "explanation": "MinerU는 복잡한 문서에서 글·표·수식을 뽑아 Markdown이나 구조화 데이터로 바꾸고, Firecrawl은 웹 페이지와 연구 자료를 에이전트가 읽을 수 있게 가져옵니다. HyperCLOVA X OMNI는 이런 실제 서비스 환경에서 도구를 쓰는 멀티모달 에이전트를 다루며, 한국 웹사이트 벤치마크 결과도 함께 제시합니다.",
+   "refs": [
+    {
+     "label": "opendatalab/MinerU",
+     "url": "https://github.com/opendatalab/MinerU"
+    },
+    {
+     "label": "firecrawl/firecrawl",
+     "url": "https://github.com/firecrawl/firecrawl"
+    },
+    {
+     "label": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+     "url": "https://huggingface.co/papers/2612.43893"
+    }
+   ]
+  },
+  {
+   "name": "실시간 생성형 상호작용",
+   "explanation": "Agent Sprite Forge는 캐릭터와 동작을 포함한 2D 게임 아트를 만드는 스킬을 제공하고, GWM-Elysium-v1은 에이전트의 계획과 실시간 시청각 생성을 결합합니다. YiMu는 이미지·음성 참조와 텍스트 지시에 맞춰 아바타의 말과 움직임을 함께 생성합니다.",
+   "refs": [
+    {
+     "label": "0x0funky/agent-sprite-forge",
+     "url": "https://github.com/0x0funky/agent-sprite-forge"
+    },
+    {
+     "label": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+     "url": "https://huggingface.co/papers/2612.45408"
+    },
+    {
+     "label": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+     "url": "https://huggingface.co/papers/2612.45409"
+    }
+   ]
+  },
+  {
+   "name": "에이전트 학습·실행 효율",
+   "explanation": "Superpowers는 코딩 에이전트가 요구사항을 정리하고 테스트 중심 계획을 세운 뒤 하위 에이전트로 작업을 나누는 흐름을 만듭니다. 연구에서는 에이전트가 모델 가중치를 직접 고치는 실험과, Shared-KV Transformer에서 감독 대상 위치만 갱신하는 LossSlice가 다뤄졌습니다.",
+   "refs": [
+    {
+     "label": "obra/superpowers",
+     "url": "https://github.com/obra/superpowers"
+    },
+    {
+     "label": "When Agents Can Rewrite Model Weights",
+     "url": "https://huggingface.co/papers/2612.44245"
+    },
+    {
+     "label": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+     "url": "https://huggingface.co/papers/2612.46746"
+    }
+   ]
+  }
+ ],
+ "github": [
+  {
+   "repo": "opendatalab/MinerU",
+   "url": "https://github.com/opendatalab/MinerU",
+   "language": "Python",
+   "stars": "89,866",
+   "stars_gained": "403",
+   "created_at": "2024-02-29",
+   "release_date": "2026-12-30",
+   "commits_last_7d": "100+",
+   "headline": "복잡한 PDF와 오피스 문서를 LLM이 읽기 쉬운 Markdown·JSON으로 바꿔 줍니다.",
+   "body": "MinerU 4.5.8이 어제 공개됐으며, 스캔 문서의 페이지 방향 확인과 표 복원, 본문·제목의 중복 및 누락 처리를 손봤습니다. 논문이나 실험 기록을 RAG(검색 증강 생성)용 데이터로 만들 때, 표와 수식이 많은 문서부터 시험해 보기 좋습니다.",
+   "tech": [
+    "OCR 문서 인식",
+    "PDF 레이아웃 분석",
+    "표·수식 추출",
+    "Markdown·JSON 변환"
+   ]
+  },
+  {
+   "repo": "firecrawl/firecrawl",
+   "url": "https://github.com/firecrawl/firecrawl",
+   "language": "TypeScript",
+   "stars": "226,525",
+   "stars_gained": "515",
+   "created_at": "2024-04-15",
+   "release_date": "2026-06-19",
+   "commits_last_7d": 9,
+   "headline": "웹 페이지를 검색하고 에이전트가 다루기 좋은 문서 형태로 가져옵니다.",
+   "body": "Firecrawl은 JavaScript로 구성된 페이지도 읽고, Markdown이나 구조화 데이터로 정리하는 웹 수집 도구입니다. 연구 주제의 웹 자료를 모으거나 MCP 서버를 통해 에이전트에 검색·수집 기능을 붙일 때 살펴볼 만합니다.",
+   "tech": [
+    "웹 크롤링",
+    "웹 검색 API",
+    "MCP 서버",
+    "HTML-to-Markdown"
+   ]
+  },
+  {
+   "repo": "obra/superpowers",
+   "url": "https://github.com/obra/superpowers",
+   "language": "Shell",
+   "stars": "346,200",
+   "stars_gained": "541",
+   "created_at": "2025-10-09",
+   "release_date": "2026-12-12",
+   "commits_last_7d": 0,
+   "headline": "코딩 에이전트가 설계부터 테스트와 구현까지 단계에 맞춰 일하게 합니다.",
+   "body": "Superpowers는 먼저 요구사항과 설계를 정리하고, 구현 계획을 확인받은 뒤 하위 에이전트가 작업을 나누어 진행하는 방식을 담았습니다. 연구실 코드베이스에서 에이전트의 작업 절차를 맞추거나 테스트 중심 개발을 실험할 때 적용해 보기 좋습니다.",
+   "tech": [
+    "조합형 스킬",
+    "테스트 주도 개발",
+    "하위 에이전트 분업",
+    "코딩 에이전트 워크플로"
+   ]
+  },
+  {
+   "repo": "OpenBMB/VoxCPM",
+   "url": "https://github.com/OpenBMB/VoxCPM",
+   "language": "Python",
+   "stars": "46,824",
+   "stars_gained": "495",
+   "created_at": "2025-09-16",
+   "release_date": "2026-05-11",
+   "commits_last_7d": 0,
+   "headline": "텍스트 설명이나 짧은 음성 참조를 바탕으로 여러 언어의 음성을 합성합니다.",
+   "body": "VoxCPM2는 토크나이저 없이 연속 음성 표현을 생성하는 음성 합성 모델이며, 음성 설계와 참조 음성 복제를 지원합니다. 음성 인터페이스를 연구할 때 언어별 생성이나 목소리 제어를 시험하는 데 어울립니다.",
+   "tech": [
+    "토크나이저 없는 음성 합성",
+    "확산 자기회귀 구조",
+    "음성 복제",
+    "실시간 스트리밍"
+   ]
+  },
+  {
+   "repo": "yushui2022/Moltskin-Browser",
+   "url": "https://github.com/yushui2022/Moltskin-Browser",
+   "language": "Python",
+   "stars": "2,863",
+   "stars_gained": "520",
+   "created_at": "2026-10-25",
+   "release_date": "2026-12-30",
+   "commits_last_7d": "100+",
+   "headline": "프로필마다 브라우저 환경과 프록시를 분리해 에이전트가 웹 작업을 수행하게 합니다.",
+   "body": "Moltskin은 어제 Chromium 159 기반 v1.0.21을 릴리스했고, 프록시 연결과 에이전트 안정성 관련 개선을 포함했습니다. Playwright나 MCP로 여러 브라우저 프로필을 다루는 실험에서 계정·쿠키·프록시를 분리해야 할 때 살펴볼 수 있습니다.",
+   "tech": [
+    "패치된 Chromium",
+    "격리 브라우저 프로필",
+    "프록시 연결",
+    "MCP·Playwright"
+   ]
+  }
+ ],
+ "github_rest": [
+  {
+   "repo": "cursor/plugins",
+   "url": "https://github.com/cursor/plugins",
+   "ai_related": true,
+   "one_line": "Cursor 공식 개발 도구 플러그인 모음"
+  },
+  {
+   "repo": "0x0funky/agent-sprite-forge",
+   "url": "https://github.com/0x0funky/agent-sprite-forge",
+   "ai_related": true,
+   "one_line": "게임 아트 생성용 에이전트 스킬"
+  },
+  {
+   "repo": "mattpocock/skills",
+   "url": "https://github.com/mattpocock/skills",
+   "ai_related": true,
+   "one_line": "엔지니어링 작업용 에이전트 스킬 모음"
+  },
+  {
+   "repo": "pbakaus/impeccable",
+   "url": "https://github.com/pbakaus/impeccable",
+   "ai_related": true,
+   "one_line": "코딩 에이전트 디자인 점검 스킬"
+  },
+  {
+   "repo": "BitterSecurity/Decepticon",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "ai_related": true,
+   "one_line": "레드팀 보안 점검 에이전트"
+  },
+  {
+   "repo": "infiniflow/ragflow",
+   "url": "https://github.com/infiniflow/ragflow",
+   "ai_related": true,
+   "one_line": "문서 검색·지식화 RAG 플랫폼"
+  },
+  {
+   "repo": "thisnick/agent-wechat",
+   "url": "https://github.com/thisnick/agent-wechat",
+   "ai_related": true,
+   "one_line": "개발이 중단된 WeChat 에이전트 도구"
+  },
+  {
+   "repo": "coreyhaines31/marketingskills",
+   "url": "https://github.com/coreyhaines31/marketingskills",
+   "ai_related": true,
+   "one_line": "마케팅 업무용 에이전트 스킬 모음"
+  },
+  {
+   "repo": "physicsdolphin/nv-uefi-unlocker",
+   "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+   "ai_related": true,
+   "one_line": "UEFI 단계 GPU 연산 제한 조정 도구"
+  },
+  {
+   "repo": "NousResearch/hermes-agent",
+   "url": "https://github.com/NousResearch/hermes-agent",
+   "ai_related": true,
+   "one_line": "기억과 스킬을 개선하는 범용 에이전트"
+  },
+  {
+   "repo": "togg53192-cmd/jailbreaks",
+   "url": "https://github.com/togg53192-cmd/jailbreaks",
+   "ai_related": true,
+   "one_line": "모델별 jailbreak 프롬프트 모음"
+  }
+ ],
+ "papers": [
+  {
+   "paper_id": "2612.45408",
+   "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+   "url": "https://huggingface.co/papers/2612.45408",
+   "arxiv": "https://arxiv.org/abs/2612.45408",
+   "published": "2026-12-28",
+   "upvotes": 210,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.45408.png",
+   "org": "OpenGWM",
+   "headline": "에이전트의 계획과 실시간 시청각 생성을 결합한 상호작용 월드 모델을 제안합니다.",
+   "body": "GWM-Elysium-v1은 세계의 변화를 추론하는 Omni Planner와 시청각 출력을 이어서 만드는 Omni Streaming Renderer를 함께 설계합니다. 오프라인 생성에 치우친 기존 방식과 달리, 상호작용 중 계획과 연속 생성을 함께 다루려는 연구입니다."
+  },
+  {
+   "paper_id": "2612.45409",
+   "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+   "url": "https://huggingface.co/papers/2612.45409",
+   "arxiv": "https://arxiv.org/abs/2612.45409",
+   "published": "2026-12-28",
+   "upvotes": 98,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.45409.png",
+   "org": "YiMu",
+   "headline": "YiMu는 텍스트 지시에 맞춰 아바타의 음성과 영상을 실시간으로 함께 생성합니다.",
+   "body": "참조 이미지와 음성, 이어지는 텍스트 지시를 입력으로 받아 말과 몸짓이 맞물린 영상을 만듭니다. 아바타의 목소리 특성이나 말투, 움직임을 지시로 조절하는 응용을 살펴볼 때 참고할 만합니다."
+  },
+  {
+   "paper_id": "2612.44245",
+   "title": "When Agents Can Rewrite Model Weights",
+   "url": "https://huggingface.co/papers/2612.44245",
+   "arxiv": "https://arxiv.org/abs/2612.44245",
+   "published": "2026-12-28",
+   "upvotes": 89,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.44245.png",
+   "org": null,
+   "headline": "코딩 에이전트가 그래디언트 없이 모델 가중치를 직접 고치는 능력을 살펴봅니다.",
+   "body": "연구진은 추론 성능 개선이 쉽지 않았고, 기존 MATH-500 향상의 상당 부분이 반복 출력 버그 수정에서 왔다고 보고합니다. 반면 출력 형식 제어와 손상된 강화학습 실행 복구에는 효과를 보였으며, 12개 실행에서 고정 스크립트보다 잃어버린 점수를 더 많이 되찾았습니다."
+  },
+  {
+   "paper_id": "2612.43893",
+   "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+   "url": "https://huggingface.co/papers/2612.43893",
+   "arxiv": "https://arxiv.org/abs/2612.43893",
+   "published": "2026-12-29",
+   "upvotes": 36,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.43893.png",
+   "org": "HyperCLOVA X",
+   "headline": "HyperCLOVA X OMNI는 한국의 실제 서비스에서 도구를 쓰는 멀티모달 에이전트를 다룹니다.",
+   "body": "텍스트·이미지·영상·음성을 입력받고 텍스트 응답과 도구 호출을 내는 모델입니다. 24개 한국 사이트의 692개 과제로 구성한 K-OnlineWebArena에서 비전 기반 방식은 88.3%를 완료했고, GPU 대여 비용 기준 과제당 비용은 0.46센트로 측정됐습니다."
+  },
+  {
+   "paper_id": "2612.46746",
+   "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+   "url": "https://huggingface.co/papers/2612.46746",
+   "arxiv": "https://arxiv.org/abs/2612.46746",
+   "published": "2026-12-29",
+   "upvotes": 16,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.46746.png",
+   "org": "Soochow University",
+   "headline": "LossSlice는 긴 문맥은 유지하면서 학습에 필요한 위치만 갱신하는 방법을 제시합니다.",
+   "body": "멀티턴 에이전트 학습에서는 도구 출력이 길어도 손실 계산에 쓰이는 위치가 일부에 그칠 수 있습니다. LossSlice는 감독 대상 위치에서 필요한 의존성을 추적해 연산을 나누며, 상위 층이 하위 층의 KV(키·값) 정보를 읽는 구조에서 모든 파라미터 그래디언트를 보존하면서 해당 위치만 갱신합니다."
+  }
+ ],
+ "news": [
+  {
+   "title": "v3.77.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.77.0",
+   "source": "openai-python 릴리스",
+   "published": "2026-12-30",
+   "headline": "openai-python v3.77.0에서 모델 목록 페이지네이션과 다음 페이지 확인 기능이 추가됐습니다.",
+   "body": "모델 목록을 커서 기반 페이지네이션으로 순회하고, `after`, `limit`, `order`로 조회를 조절할 수 있습니다. 다음 페이지가 있는지 확인하거나 다음 요청 정보를 가져오는 메서드도 추가돼 모델 목록을 다루는 코드가 간결해집니다."
+  }
+ ],
+ "failed_sources": []
+}
