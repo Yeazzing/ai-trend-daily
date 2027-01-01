@@ -11,6 +11,9 @@
   },
   "https://github.com/vllm-project/vllm/releases/tag/v0.36.0": {
    "date": "2026-12-28"
+  },
+  "https://huggingface.co/blog/agentic-resource-discovery": {
+   "date": "2027-01-01"
   }
  },
  "papers": {
@@ -73,20 +76,41 @@
   },
   "2612.46746": {
    "date": "2026-12-31"
+  },
+  "2612.47164": {
+   "date": "2027-01-01"
+  },
+  "2612.47620": {
+   "date": "2027-01-01"
+  },
+  "2612.48633": {
+   "date": "2027-01-01"
+  },
+  "2612.48821": {
+   "date": "2027-01-01"
+  },
+  "2612.48994": {
+   "date": "2027-01-01"
   }
  },
  "repos": {
   "0x0funky/agent-sprite-forge": {
-   "date": "2026-12-29"
+   "date": "2027-01-01"
   },
   "BitterSecurity/Decepticon": {
    "date": "2026-12-29"
+  },
+  "KeygraphHQ/shannon": {
+   "date": "2027-01-01"
   },
   "NVIDIA/warp": {
    "date": "2026-12-28"
   },
   "NousResearch/hermes-agent": {
    "date": "2026-12-30"
+  },
+  "OpenBMB/MiniCPM-o": {
+   "date": "2027-01-01"
   },
   "OpenBMB/VoxCPM": {
    "date": "2026-12-31"
@@ -100,8 +124,14 @@
   "agegr/pi-web": {
    "date": "2026-12-28"
   },
+  "bytedance/deer-flow": {
+   "date": "2027-01-01"
+  },
   "firecrawl/firecrawl": {
    "date": "2026-12-31"
+  },
+  "hatchet-dev/hatchet": {
+   "date": "2027-01-01"
   },
   "infiniflow/ragflow": {
    "date": "2026-12-30"
